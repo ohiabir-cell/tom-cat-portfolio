@@ -1,0 +1,569 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b0f13">
+<meta name="description" content="Tom Cat: an interactive character study of animation's most determined mouse-catcher. Meet the 3D cat, check his vibe, and play The Cat Concerto.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tom Cat — Character Study No. 001">
+<meta property="og:description" content="An interactive character study: a 3D Tom, a mood engine, a skills dossier, and a four-lane Cat Concerto. Fan-made, unaffiliated.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Tom Cat — Character Study No. 001">
+<meta name="twitter:description" content="An interactive character study: a 3D Tom, a mood engine, a skills dossier, and a four-lane Cat Concerto.">
+<title>Tom Cat — Character Study No. 001</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f13'/%3E%3Cpath d='M14 22 18 8l12 8h4L46 8l4 14v20c0 8-8 14-18 14S14 50 14 42Z' fill='%23758aa1'/%3E%3Cpath d='M22 34h7v5h-7zm13 0h7v5h-7z' fill='%230b0f13'/%3E%3Cpath d='M32 41l-5 4h10Z' fill='%23e3523f'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/style.css">
+<noscript>
+  <style>
+    .loader { display: none !important; }
+    [data-hero], [data-reveal] { opacity: 1 !important; transform: none !important; }
+  </style>
+</noscript>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="grain" aria-hidden="true"></div>
+
+<div class="loader" id="loader" role="status" aria-live="polite">
+  <div class="loader__mark" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><path d="M10 24 15 6l14 10h6L49 6l5 18v16c0 10-10 18-22 18S10 50 10 40Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M22 33h7m6 0h7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="m32 40-5 4h10Z" fill="currentColor"/></svg>
+  </div>
+  <p class="loader__label">Cueing the cat</p>
+  <div class="loader__track"><span id="loadBar"></span></div>
+  <p class="loader__meta">Character study no. 001 <span>·</span> 1940—</p>
+</div>
+
+<header class="site-header" id="siteHeader">
+  <a class="brand" href="#top" aria-label="Tom Cat, back to top">
+    <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true">
+      <path d="M10 24 15 6l14 10h6L49 6l5 18v16c0 10-10 18-22 18S10 50 10 40Z" fill="none" stroke="currentColor" stroke-width="2.2"/>
+      <path d="M22 33h7m6 0h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
+      <path d="m32 40-5 4h10Z" fill="currentColor"/>
+    </svg>
+    <span class="brand__text"><strong>Tom Cat</strong><small>Character study / 001</small></span>
+  </a>
+
+  <nav class="site-nav" aria-label="Sections">
+    <a href="#character">File</a>
+    <a href="#vibe">Vibe</a>
+    <a href="#talents">Skills</a>
+    <a href="#concerto">Play</a>
+    <a href="#legacy">Legacy</a>
+  </nav>
+
+  <button class="sound-toggle" id="soundToggle" type="button" aria-pressed="false" aria-label="Turn sound on">
+    <svg class="sound-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <svg class="sound-off" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="m16 10 5 5m0-5-5 5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    <span id="soundLabel">Sound off</span>
+  </button>
+</header>
+
+<main id="main">
+  <section class="hero" id="top">
+    <div class="hero__stage"><canvas id="stage" aria-hidden="true"></canvas></div>
+    <div class="hero__vignette" aria-hidden="true"></div>
+
+    <div class="hero__content">
+      <p class="kicker" data-hero="1"><span class="kicker__dot"></span>Character file 001 <span>/</span> MGM, 1940—</p>
+      <h1 class="hero__title" aria-label="Tom Cat">
+        <span class="hero__line" data-hero="2"><span>Tom</span></span>
+        <span class="hero__line hero__line--outline" data-hero="3"><span>Cat</span><b class="hero__star" aria-hidden="true">*</b></span>
+      </h1>
+      <p class="hero__deck" data-hero="4">Professionally thwarted since 1940. A grey-blue tuxedo cat with a genius for schemes, a talent for piano, and a perfect record of almost winning.</p>
+      <div class="hero__actions" data-hero="5">
+        <a class="button button--primary" href="#vibe">
+          <span>Check his vibe</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </a>
+        <a class="button button--ghost" href="#concerto">
+          <span>Play the concerto</span>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 4.5 15 10l-8 5.5Z" fill="currentColor"/></svg>
+        </a>
+      </div>
+      <dl class="hero__stats" data-hero="6">
+        <div><dt>Shorts, 1940–58</dt><dd>114</dd></div>
+        <div><dt>Academy Awards</dt><dd>07</dd></div>
+        <div><dt>Mice caught</dt><dd class="is-disputed">Disputed</dd></div>
+      </dl>
+    </div>
+
+    <div class="stage-hint" id="stageHint" data-hero="7">
+      <span class="stage-hint__grab" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 11V6.5a1.5 1.5 0 0 1 3 0V11m0-1.5V4.5a1.5 1.5 0 0 1 3 0v6m0-2.5a1.5 1.5 0 0 1 3 0v5.5c0 4-2.5 7-6.5 7S7 18 6 15l-1.5-3.5a1.5 1.5 0 0 1 2.5-1.6L8 12" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </span>
+      <span>Drag to turn <i>·</i> Tap to say hello</span>
+    </div>
+
+    <div class="tom-voice" id="tomVoice" role="status" aria-live="polite">
+      <span class="tom-voice__label">Tom says</span>
+      <span id="tomVoiceText">Mrrp.</span>
+    </div>
+
+    <div class="hero__scroll" aria-hidden="true"><span>Scroll for the file</span><i></i></div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <span>Schemer</span><i>✦</i><span>Pianist</span><i>✦</i><span>Inventor</span><i>✦</i><span>Slapstick survivor</span><i>✦</i><span>Professional loser (allegedly)</span><i>✦</i>
+      <span>Schemer</span><i>✦</i><span>Pianist</span><i>✦</i><span>Inventor</span><i>✦</i><span>Slapstick survivor</span><i>✦</i><span>Professional loser (allegedly)</span><i>✦</i>
+    </div>
+  </div>
+
+  <section class="section dossier" id="character">
+    <div class="section__head" data-reveal>
+      <p class="kicker"><span class="kicker__dot"></span>The dossier <span>/</span> 01</p>
+      <h2>A cat of many talents.<br><em>Most of them catastrophic.</em></h2>
+    </div>
+
+    <div class="dossier__grid">
+      <figure class="portrait" data-reveal data-tilt>
+        <div class="portrait__frame">
+          <svg class="portrait__art" viewBox="0 0 400 480" role="img" aria-labelledby="portraitTitle portraitDesc">
+            <title id="portraitTitle">Editorial portrait of Tom Cat</title>
+            <desc id="portraitDesc">A stylised grey-blue tuxedo cat with heavy brows, yellow-green eyes, white muzzle and a red bow tie.</desc>
+            <rect width="400" height="480" fill="#e9dfcc"/>
+            <circle cx="200" cy="224" r="156" fill="#d8cbb5"/>
+            <g opacity=".2" stroke="#7f7461" stroke-width="1">
+              <path d="M44 0v480M88 0v480M132 0v480M176 0v480M220 0v480M264 0v480M308 0v480M352 0v480"/>
+              <path d="M0 48h400M0 96h400M0 144h400M0 192h400M0 240h400M0 288h400M0 336h400M0 384h400M0 432h400"/>
+            </g>
+            <g transform="translate(200 250)">
+              <path d="M-118-38-142-168l94 56h96l94-56-24 130v66c0 80-62 138-146 138S-118 108-118 28Z" fill="#758aa1"/>
+              <path d="M-134-146-107-72l-14 34Z" fill="#d99391"/>
+              <path d="M134-146 107-72l14 34Z" fill="#d99391"/>
+              <path d="M-100 8c0-72 44-114 100-114S100-64 100 8v70c0 66-44 112-100 112S-100 144-100 78Z" fill="#8196ac"/>
+              <path d="M-62-48c10-22 27-34 48-36l14 26 14-26c22 2 38 14 48 36-16-10-38-14-62-14s-46 4-62 14Z" fill="#f0e7d7" opacity=".9"/>
+              <ellipse cx="0" cy="78" rx="78" ry="64" fill="#f0e7d7"/>
+              <path d="M-78 72c0-26 16-46 38-50 10 18 14 34 12 52-10 10-26 16-50-2Zm156 0c0-26-16-46-38-50-10 18-14 34-12 52 10 10 26 16 50-2Z" fill="#f5ede0"/>
+              <g>
+                <ellipse cx="-49" cy="-8" rx="31" ry="38" fill="#f7efdf"/>
+                <ellipse cx="49" cy="-8" rx="31" ry="38" fill="#f7efdf"/>
+                <ellipse cx="-44" cy="-4" rx="17" ry="25" fill="#c8d653"/>
+                <ellipse cx="44" cy="-4" rx="17" ry="25" fill="#c8d653"/>
+                <ellipse cx="-44" cy="-2" rx="6" ry="19" fill="#17191b"/>
+                <ellipse cx="44" cy="-2" rx="6" ry="19" fill="#17191b"/>
+                <circle cx="-39" cy="-11" r="3.4" fill="#fff"/>
+                <circle cx="49" cy="-11" r="3.4" fill="#fff"/>
+              </g>
+              <path d="M-82-50c16-12 36-16 56-10m52 0c20-6 40-2 56 10" fill="none" stroke="#202226" stroke-width="12" stroke-linecap="round"/>
+              <path d="M-13 37c8-6 18-6 26 0l-13 13Z" fill="#2b2323"/>
+              <path d="M0 52v14m0 0c-11 12-25 13-34 3m34-3c11 12 25 13 34 3" fill="none" stroke="#2b2323" stroke-width="4" stroke-linecap="round"/>
+              <g stroke="#3d3b39" stroke-width="2.4" stroke-linecap="round">
+                <path d="M-74 50-164 32m78 34-94 10m84 18-72 34"/>
+                <path d="M74 50 164 32m-78 34 94 10m-84 18 72 34"/>
+              </g>
+              <path d="M-42 148c12-10 27-15 42-15s30 5 42 15l-42 25Z" fill="#c8493d"/>
+              <path d="M0 148v29" stroke="#8f3028" stroke-width="3"/>
+              <circle cx="0" cy="150" r="9" fill="#a33931"/>
+            </g>
+            <g fill="none" stroke="#202226" stroke-width="2">
+              <path d="M36 36h34M36 36v34M364 36h-34M364 36v34M36 444h34M36 444v-34M364 444h-34M364 444v-34"/>
+            </g>
+          </svg>
+          <figcaption class="portrait__caption"><span>Fig. 01</span><span>The suspect, in repose.</span></figcaption>
+        </div>
+        <div class="sticker sticker--red" aria-hidden="true">Certified<br>menace</div>
+        <div class="sticker sticker--yellow" aria-hidden="true">Est. 1940</div>
+      </figure>
+
+      <div class="dossier__copy" data-reveal>
+        <p class="lead">Thomas Jasper Cat Sr. made his debut in <em>Puss Gets the Boot</em> (1940) under the name Jasper. One short later he was Tom, and he has been chasing the same mouse ever since.</p>
+        <p>Tom is usually silent. He is not, however, quiet. William Hanna's recordings of his screams became a stock sound effect that escaped MGM and turned up in other cartoons, films, and games. It is one of the most recognisable noises in animation, produced by a cat with no lines.</p>
+        <p>His plans are elaborate. His losses are more so. And yet, when an outside threat arrives, the cat and mouse tend to stand shoulder to shoulder. Call it professionalism.</p>
+
+        <dl class="facts">
+          <div><dt>Full name</dt><dd>Thomas Jasper Cat Sr.</dd></div>
+          <div><dt>First appearance</dt><dd><i>Puss Gets the Boot</i><span>10 Feb 1940, as Jasper</span></dd></div>
+          <div><dt>Breed</dt><dd>Grey-blue tuxedo British Shorthair</dd></div>
+          <div><dt>Occupation</dt><dd>Mouse-catcher, inventor, occasional concert pianist</dd></div>
+          <div><dt>Voice</dt><dd>Mostly silence; screams by William Hanna</dd></div>
+          <div><dt>Status</dt><dd>Employed. Somehow.</dd></div>
+        </dl>
+
+        <blockquote class="pullquote">
+          <p>“He does not give up. This is either admirable or a public-safety issue.”</p>
+          <cite>Editorial note, on the evidence since 1940</cite>
+        </blockquote>
+      </div>
+    </div>
+
+    <div class="field-notes" data-reveal>
+      <article>
+        <span class="field-notes__no">i.</span>
+        <h3>The scream</h3>
+        <p>Hanna recorded himself screaming, then trimmed the top and bottom until only the strongest part remained. Tom's pain became industrial infrastructure.</p>
+      </article>
+      <article>
+        <span class="field-notes__no">ii.</span>
+        <h3>The piano</h3>
+        <p>In 1947, Tom performed Liszt's <i>Hungarian Rhapsody No. 2</i> in <i>The Cat Concerto</i>. It won an Oscar. It also made the 50 Greatest Cartoons list at No. 42.</p>
+      </article>
+      <article>
+        <span class="field-notes__no">iii.</span>
+        <h3>The truce</h3>
+        <p>Tom and Jerry have called a ceasefire more than once. It never lasts, but it does suggest the grudge is a job rather than a feeling.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section vibe" id="vibe">
+    <div class="vibe__panel" data-reveal>
+      <div class="section__head section__head--tight">
+        <p class="kicker"><span class="kicker__dot"></span>Interactive <span>/</span> Mood engine</p>
+        <h2>Check the cat's <em>vibe.</em></h2>
+        <p class="section__intro">Tom's mood is a moving target. Turn the dial and watch his face, the light, and the tail follow. No mouse required.</p>
+      </div>
+
+      <div class="vibe__body">
+        <div class="mood-picker" role="radiogroup" aria-label="Tom's mood">
+          <p class="mood-picker__label">Select a mood</p>
+          <button type="button" class="mood" role="radio" aria-checked="true" data-mood="smug">
+            <span class="mood__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 14c3.5 3 7 3 9 0s5.5-3 9 0M7 8h.01M17 8h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="mood__name">Smug</span>
+            <span class="mood__hint">Default setting</span>
+          </button>
+          <button type="button" class="mood" role="radio" aria-checked="false" data-mood="scheming">
+            <span class="mood__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4M5 5l3 3m8 8 3 3M19 5l-3 3M8 16l-3 3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="mood__name">Scheming</span>
+            <span class="mood__hint">Blueprint open</span>
+          </button>
+          <button type="button" class="mood" role="radio" aria-checked="false" data-mood="starving">
+            <span class="mood__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 3v8m3-8v8M7 7h3m-1.5 4v10M16 3c-2 3-2 7 0 9v9" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></span>
+            <span class="mood__name">Starving</span>
+            <span class="mood__hint">Fridge recon</span>
+          </button>
+          <button type="button" class="mood" role="radio" aria-checked="false" data-mood="soft">
+            <span class="mood__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-9.3C5 7.4 7 5.5 9.4 5.5c1.4 0 2.3.7 2.6 1.5.3-.8 1.2-1.5 2.6-1.5C17 5.5 19 7.4 19 10.7 19 15.6 12 20 12 20Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+            <span class="mood__name">Soft</span>
+            <span class="mood__hint">Off duty</span>
+          </button>
+          <button type="button" class="mood" role="radio" aria-checked="false" data-mood="feral">
+            <span class="mood__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m13 2-8 12h6l-1 8 8-12h-6Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
+            <span class="mood__name">Feral</span>
+            <span class="mood__hint">All impulse</span>
+          </button>
+        </div>
+
+        <div class="readout" id="vibeReadout">
+          <div class="readout__top">
+            <span class="readout__label">Current readout</span>
+            <span class="readout__live"><i></i>Live from the stage</span>
+          </div>
+          <p class="readout__index" id="vibeIndex">01 / 05</p>
+          <h3 class="readout__title" id="vibeTitle">Smug</h3>
+          <p class="readout__desc" id="vibeDesc">Fresh from a plan that definitely worked. Ask him. He'll explain.</p>
+
+          <div class="meters">
+            <div class="meter">
+              <span><b>Mischief</b><i id="mischiefValue">74%</i></span>
+              <div class="meter__track"><i id="mischiefBar" style="width:74%"></i></div>
+            </div>
+            <div class="meter">
+              <span><b>Charm</b><i id="charmValue">81%</i></span>
+              <div class="meter__track"><i id="charmBar" style="width:81%"></i></div>
+            </div>
+          </div>
+
+          <p class="readout__signature" id="vibeSignature">Tail: slow victory sweep. Eyes: half-closed, fully judgmental.</p>
+
+          <div class="readout__actions">
+            <button class="button button--small button--primary" id="surpriseMood" type="button">Surprise me</button>
+            <button class="button button--small button--ghost" id="copyVibe" type="button">
+              <span id="copyVibeLabel">Copy the vibe</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true"><rect x="6" y="6" width="10" height="10" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M4 13H3.5A1.5 1.5 0 0 1 2 11.5v-8A1.5 1.5 0 0 1 3.5 2h8A1.5 1.5 0 0 1 13 3.5V4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+            </button>
+          </div>
+          <p class="copy-status" id="copyStatus" role="status" aria-live="polite"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section talents" id="talents">
+    <div class="section__head" data-reveal>
+      <p class="kicker"><span class="kicker__dot"></span>Capabilities <span>/</span> Peer-reviewed by nobody</p>
+      <h2>The skill set.<br><em>Six disciplines, one ambition.</em></h2>
+      <p class="section__intro">Scores are editorial. Evidence is circumstantial. Confidence is total.</p>
+    </div>
+
+    <div class="skills" data-reveal>
+      <article class="skill" data-skill>
+        <button class="skill__row" type="button" aria-expanded="true" aria-controls="skill-1">
+          <span class="skill__no">01</span>
+          <span class="skill__title">Trap engineering<small>Blueprints, springs, counterweights</small></span>
+          <span class="skill__score">96</span>
+          <span class="skill__plus" aria-hidden="true"></span>
+        </button>
+        <div class="skill__panel" id="skill-1">
+          <div class="skill__bar"><i style="--value:96%"></i></div>
+          <div class="skill__detail">
+            <p><i>Designs on Jerry</i> (1955) opens with Tom drafting the perfect mousetrap. The evidence says he can draw, measure, and build. The evidence also says he should not be the one testing it.</p>
+            <p class="skill__evidence">Evidence: schematics, springs, one suspiciously confident cat.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="skill" data-skill>
+        <button class="skill__row" type="button" aria-expanded="false" aria-controls="skill-2">
+          <span class="skill__no">02</span>
+          <span class="skill__title">Piano<small>Concert standard, mouse permitting</small></span>
+          <span class="skill__score">94</span>
+          <span class="skill__plus" aria-hidden="true"></span>
+        </button>
+        <div class="skill__panel" id="skill-2" hidden>
+          <div class="skill__bar"><i style="--value:94%"></i></div>
+          <div class="skill__detail">
+            <p>In <i>The Cat Concerto</i> (1947), Tom performs Liszt's <i>Hungarian Rhapsody No. 2</i> on a grand piano while Jerry turns the instrument into a battlefield. The short won an Academy Award.</p>
+            <p class="skill__evidence">Evidence: one Oscar, one immortal performance, zero peaceful rehearsals.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="skill" data-skill>
+        <button class="skill__row" type="button" aria-expanded="false" aria-controls="skill-3">
+          <span class="skill__no">03</span>
+          <span class="skill__title">Physical comedy<small>Elasticity as a lifestyle</small></span>
+          <span class="skill__score">100</span>
+          <span class="skill__plus" aria-hidden="true"></span>
+        </button>
+        <div class="skill__panel" id="skill-3" hidden>
+          <div class="skill__bar"><i style="--value:100%"></i></div>
+          <div class="skill__detail">
+            <p>Flattened by pianos, folded into boxes, stretched across rooms, briefly exploded. Tom's body obeys cartoon physics and almost nothing else. The recovery time is usually one cut.</p>
+            <p class="skill__evidence">Evidence: an entire animation industry took notes.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="skill" data-skill>
+        <button class="skill__row" type="button" aria-expanded="false" aria-controls="skill-4">
+          <span class="skill__no">04</span>
+          <span class="skill__title">Pursuit<small>Relentless, inventive, statistically doomed</small></span>
+          <span class="skill__score">88</span>
+          <span class="skill__plus" aria-hidden="true"></span>
+        </button>
+        <div class="skill__panel" id="skill-4" hidden>
+          <div class="skill__bar"><i style="--value:88%"></i></div>
+          <div class="skill__detail">
+            <p>The methods change: ladders, magnets, rockets, disguises, an elaborate system of pulleys. The result tends not to. Tom's determination is the engine of the entire series, which is a strange kind of victory.</p>
+            <p class="skill__evidence">Evidence: 114 shorts, one unfinished job.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="skill" data-skill>
+        <button class="skill__row" type="button" aria-expanded="false" aria-controls="skill-5">
+          <span class="skill__no">05</span>
+          <span class="skill__title">Improvisation<small>Household object, new purpose</small></span>
+          <span class="skill__score">91</span>
+          <span class="skill__plus" aria-hidden="true"></span>
+        </button>
+        <div class="skill__panel" id="skill-5" hidden>
+          <div class="skill__bar"><i style="--value:91%"></i></div>
+          <div class="skill__detail">
+            <p>A frying pan becomes a helmet. A piano becomes a weapon. A quiet nap becomes a three-act disaster. Give Tom a room and five minutes and he will find a way to misuse everything in it.</p>
+            <p class="skill__evidence">Evidence: property damage reports, mostly unsigned.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="skill" data-skill>
+        <button class="skill__row" type="button" aria-expanded="false" aria-controls="skill-6">
+          <span class="skill__no">06</span>
+          <span class="skill__title">Showmanship<small>Silent, expressive, impossible to ignore</small></span>
+          <span class="skill__score">90</span>
+          <span class="skill__plus" aria-hidden="true"></span>
+        </button>
+        <div class="skill__panel" id="skill-6" hidden>
+          <div class="skill__bar"><i style="--value:90%"></i></div>
+          <div class="skill__detail">
+            <p>Tom barely speaks, yet holds the screen through posture, eyebrows, and a scream that entered the stock-sound canon. He can play the hero, the villain, and the punchline in the same seven minutes.</p>
+            <p class="skill__evidence">Evidence: decades of reruns without a single wasted line.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="section concerto" id="concerto">
+    <div class="section__head" data-reveal>
+      <p class="kicker"><span class="kicker__dot"></span>Playable interlude <span>/</span> 01</p>
+      <h2>The Cat <em>Concerto.</em></h2>
+      <p class="section__intro">Tom has the stage. The notes are falling. Keep the performance together for thirty seconds, and don't let the mouse near the piano.</p>
+    </div>
+
+    <div class="game-shell" data-reveal>
+      <div class="game-hud">
+        <div class="game-stat"><span>Score</span><strong id="gameScore">000000</strong></div>
+        <div class="game-stat"><span>Combo</span><strong id="gameCombo">×0</strong></div>
+        <div class="game-stat game-stat--right"><span>Best</span><strong id="gameBest">000000</strong></div>
+      </div>
+
+      <div class="game-stage" id="gameStage">
+        <canvas id="rhythm" tabindex="0" role="application" aria-label="Rhythm game. Tap the four lanes or press D, F, J, K to hit falling notes."></canvas>
+        <div class="game-cover" id="gameCover">
+          <div class="game-cover__inner">
+            <p class="game-cover__eyebrow">A four-lane rhythm game</p>
+            <h3>Hungarian Rhapsody,<br><em>interrupted.</em></h3>
+            <p class="game-cover__copy">Tap the lanes as the notes reach the gold line. Build a combo. Keep your composure.</p>
+            <div class="key-row" aria-hidden="true"><kbd>D</kbd><kbd>F</kbd><kbd>J</kbd><kbd>K</kbd></div>
+            <button class="button button--primary button--game" id="startGame" type="button">Take the stage</button>
+            <p class="game-cover__note">Sound optional <span>·</span> 30 seconds <span>·</span> no mice were harmed</p>
+          </div>
+        </div>
+        <div class="game-result" id="gameResult" hidden>
+          <p class="game-result__eyebrow">Performance complete</p>
+          <p class="game-result__rank" id="resultRank">A</p>
+          <h3 id="resultTitle">A standing ovation.</h3>
+          <p class="game-result__stats" id="resultStats">Accuracy 92% · Best combo 24</p>
+          <div class="game-result__actions">
+            <button class="button button--primary button--small" id="playAgain" type="button">Encore</button>
+            <button class="button button--ghost button--small" id="closeResult" type="button">Back to the file</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-foot">
+        <p><span class="game-foot__dot"></span> Tap a lane or use <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd>. Headphones recommended.</p>
+        <p class="game-foot__hint" id="gameHint">Press start, then follow the gold line.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section legacy" id="legacy">
+    <div class="section__head section__head--row" data-reveal>
+      <div>
+        <p class="kicker"><span class="kicker__dot"></span>Selected appearances <span>/</span> 1940—2021</p>
+        <h2>Seven decades.<br><em>One grudge.</em></h2>
+      </div>
+      <div class="reel-controls">
+        <button type="button" class="reel-btn" id="reelPrev" aria-label="Previous films"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m12 4-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" class="reel-btn" id="reelNext" aria-label="Next films"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m8 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+
+    <div class="reel" id="reel" data-reveal tabindex="0" aria-label="Film timeline, scroll horizontally">
+      <article class="film">
+        <span class="film__year">1940</span>
+        <div class="film__art film__art--1"><span>01</span></div>
+        <h3>Puss Gets the Boot</h3>
+        <p>Debut. He is called Jasper. The mouse is unnamed. Nobody knows what they've started.</p>
+        <span class="film__tag">First appearance</span>
+      </article>
+      <article class="film">
+        <span class="film__year">1941</span>
+        <div class="film__art film__art--2"><span>02</span></div>
+        <h3>The Midnight Snack</h3>
+        <p>The names Tom and Jerry appear for the first time. A franchise is born in a kitchen.</p>
+        <span class="film__tag">Name change</span>
+      </article>
+      <article class="film">
+        <span class="film__year">1943</span>
+        <div class="film__art film__art--3"><span>03</span></div>
+        <h3>The Yankee Doodle Mouse</h3>
+        <p>The series wins its first Academy Award. Tom loses, cinematically and at scale.</p>
+        <span class="film__tag">Oscar no. 1</span>
+      </article>
+      <article class="film film--feature">
+        <span class="film__year">1947</span>
+        <div class="film__art film__art--4"><span>04</span></div>
+        <h3>The Cat Concerto</h3>
+        <p>Liszt, a grand piano, and one very disruptive mouse. The fourth consecutive Oscar for the series.</p>
+        <span class="film__tag">The big one</span>
+      </article>
+      <article class="film">
+        <span class="film__year">1953</span>
+        <div class="film__art film__art--5"><span>05</span></div>
+        <h3>Johann Mouse</h3>
+        <p>Tom learns piano to catch Jerry. The short wins the series' seventh Academy Award.</p>
+        <span class="film__tag">Oscar no. 7</span>
+      </article>
+      <article class="film">
+        <span class="film__year">1958</span>
+        <div class="film__art film__art--6"><span>06</span></div>
+        <h3>Tot Watchers</h3>
+        <p>The Hanna-Barbera era ends after 114 shorts. The chase, naturally, does not.</p>
+        <span class="film__tag">End of an era</span>
+      </article>
+      <article class="film">
+        <span class="film__year">2021</span>
+        <div class="film__art film__art--7"><span>07</span></div>
+        <h3>Tom &amp; Jerry</h3>
+        <p>Live action meets cartoon chaos. The grudge goes global, with better hotel rooms.</p>
+        <span class="film__tag">The reunion</span>
+      </article>
+    </div>
+    <p class="reel-hint" aria-hidden="true">Scroll or swipe the reel <i>→</i></p>
+  </section>
+
+  <section class="section rival" id="rival">
+    <div class="rival__card" data-reveal>
+      <div class="rival__head">
+        <p class="kicker"><span class="kicker__dot"></span>The other half</p>
+        <h2>Every great cat needs<br><em>a nemesis.</em></h2>
+        <p>Tom got a roommate. The arrangement has been in arbitration since 1940.</p>
+      </div>
+
+      <div class="versus">
+        <div class="versus__side">
+          <span class="versus__label">The cat</span>
+          <h3>Tom</h3>
+          <dl>
+            <div><dt>Ambition</dt><dd>100</dd></div>
+            <div><dt>Plan execution</dt><dd>12</dd></div>
+            <div><dt>Recovery rate</dt><dd>99</dd></div>
+            <div><dt>Home advantage</dt><dd>Yes</dd></div>
+          </dl>
+          <p class="versus__note">Believes the next plan is the one. Statistically, this is adorable.</p>
+        </div>
+        <div class="versus__mark" aria-hidden="true"><span>VS</span></div>
+        <div class="versus__side versus__side--right">
+          <span class="versus__label">The mouse</span>
+          <h3>Jerry</h3>
+          <dl>
+            <div><dt>Ambition</dt><dd>88</dd></div>
+            <div><dt>Plan execution</dt><dd>97</dd></div>
+            <div><dt>Recovery rate</dt><dd>96</dd></div>
+            <div><dt>Home advantage</dt><dd>Wall hole</dd></div>
+          </dl>
+          <p class="versus__note">Treats the cat as a renewable resource. Is, annoyingly, usually right.</p>
+        </div>
+      </div>
+
+      <p class="rival__closer">The chase is the point. Everything else is choreography.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="footer__top">
+    <a class="brand brand--footer" href="#top" aria-label="Back to top">
+      <svg class="brand__mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M10 24 15 6l14 10h6L49 6l5 18v16c0 10-10 18-22 18S10 50 10 40Z" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M22 33h7m6 0h7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="m32 40-5 4h10Z" fill="currentColor"/></svg>
+      <span class="brand__text"><strong>Tom Cat</strong><small>Character study / 001</small></span>
+    </a>
+    <nav class="footer__nav" aria-label="Footer">
+      <a href="#character">File</a><a href="#vibe">Vibe</a><a href="#talents">Skills</a><a href="#concerto">Play</a><a href="#legacy">Legacy</a>
+    </nav>
+    <a class="footer__toplink" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </div>
+
+  <div class="footer__bottom">
+    <p>An independent, fan-made character study. Tom and Jerry are characters of Turner Entertainment Co. and Warner Bros. Entertainment Inc. This tribute is not affiliated with or endorsed by Warner Bros. No official artwork is used.</p>
+    <p class="footer__crumb">Built with Three.js, Web Audio, and an unreasonable number of cat puns. <a href="https://github.com/ohiabir-cell/tom-cat-portfolio" id="repoLink">View the source</a>.</p>
+  </div>
+</footer>
+
+<div class="mobile-dock" aria-label="Quick navigation">
+  <a href="#character"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 8h8M8 12h8M8 16h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>File</span></a>
+  <a href="#vibe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14c3.5 3 7 3 9 0s5.5-3 9 0M7 8h.01M17 8h.01" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Vibe</span></a>
+  <a href="#concerto"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3h3Zm10-2a3 3 0 1 1-3-3h3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>Play</span></a>
+  <a href="#legacy"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 9h16M7 7h.01M10 7h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reel</span></a>
+</div>
+
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
