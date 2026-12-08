@@ -870,16 +870,16 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     const w = state.width, h = state.height, u = unit(), top = wallH();
     // wall
     const wg = ctx.createLinearGradient(0, 0, 0, top);
-    wg.addColorStop(0, "#26221b");
-    wg.addColorStop(1, "#171410");
+    wg.addColorStop(0, "#e6d9be");
+    wg.addColorStop(1, "#d9cba6");
     ctx.fillStyle = wg;
     ctx.fillRect(0, 0, w, top);
-    ctx.fillStyle = "rgba(242,232,215,.05)";
+    ctx.fillStyle = "rgba(22,20,15,.06)";
     for (let x = w * 0.06; x < w; x += w * 0.11) ctx.fillRect(x, 0, 1, top - 10 * u);
     // picture frames with tiny original silhouettes
     for (const [fx, kind] of [[0.16, "fish"], [0.44, "mouse"]]) {
       const pw = 74 * u, ph = 46 * u, px = w * fx, py = top * 0.28;
-      ctx.fillStyle = "#0d1518";
+      ctx.fillStyle = "#f7f1de";
       ctx.fillRect(px, py, pw, ph);
       ctx.strokeStyle = "rgba(214,60,38,.65)";
       ctx.lineWidth = 2 * u;
@@ -900,27 +900,27 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       ctx.restore();
     }
     // skirting
-    ctx.fillStyle = "#2e2a21";
+    ctx.fillStyle = "#b3a284";
     ctx.fillRect(0, top - 8 * u, w, 8 * u);
     ctx.fillStyle = "rgba(0,0,0,.35)";
     ctx.fillRect(0, top - 2 * u, w, 2 * u);
 
     // floor
     const fg = ctx.createLinearGradient(0, top, 0, h);
-    fg.addColorStop(0, "#2c2119");
-    fg.addColorStop(0.4, "#3a2b1f");
-    fg.addColorStop(1, "#2a1f16");
+    fg.addColorStop(0, "#c7a06e");
+    fg.addColorStop(0.4, "#bd9863");
+    fg.addColorStop(1, "#b08a54");
     ctx.fillStyle = fg;
     ctx.fillRect(0, top, w, h - top);
     // planks
-    ctx.strokeStyle = "rgba(0,0,0,.28)";
+    ctx.strokeStyle = "rgba(60,40,20,.25)";
     ctx.lineWidth = Math.max(1, 1.4 * u);
     const rows = 7;
     for (let i = 1; i <= rows; i++) {
       const y = top + ((h - top) / rows) * i;
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
     }
-    ctx.strokeStyle = "rgba(242,220,180,.05)";
+    ctx.strokeStyle = "rgba(255,248,230,.2)";
     for (let i = 0; i < 5; i++) {
       const y = top + ((h - top) / rows) * i + 3 * u;
       ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke();
@@ -930,7 +930,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     ctx.translate(w * 0.5, top + (h - top) * 0.56);
     ctx.rotate(-0.02);
     const rw = w * 0.46, rh = (h - top) * 0.34;
-    ctx.fillStyle = "rgba(120,52,44,.5)";
+    ctx.fillStyle = "rgba(160,60,44,.38)";
     roundRectPath(-rw / 2, -rh / 2, rw, rh, 26 * u); ctx.fill();
     ctx.strokeStyle = "rgba(246,239,224,.45)";
     ctx.lineWidth = 2.4 * u;
@@ -941,7 +941,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
 
     // window light from the top right
     const lg = ctx.createLinearGradient(w * 0.95, top, w * 0.45, h);
-    lg.addColorStop(0, "rgba(246,239,224,.10)");
+    lg.addColorStop(0, "rgba(255,250,238,.22)");
     lg.addColorStop(1, "rgba(233,213,160,0)");
     ctx.fillStyle = lg;
     ctx.beginPath();
@@ -954,7 +954,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
 
     // dust motes
     if (!reducedMotion) {
-      ctx.fillStyle = "rgba(242,232,215,.10)";
+      ctx.fillStyle = "rgba(22,20,15,.12)";
       for (let i = 0; i < 26; i++) {
         const mx = ((i * 137.5 + state.time * 6 * (1 + (i % 3))) % w);
         const my = top + ((i * 89.3 + Math.sin(state.time * 0.4 + i) * 14) % (h - top));
@@ -1045,8 +1045,8 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       ctx.stroke();
     }
     const g = ctx.createRadialGradient(o.x - o.rx * 0.3, o.y - o.ry * 0.4, o.rx * 0.1, o.x, o.y, o.rx);
-    g.addColorStop(0, "#a4713f");
-    g.addColorStop(1, "#6d4826");
+    g.addColorStop(0, "#b98a58");
+    g.addColorStop(1, "#96703f");
     ctx.fillStyle = g;
     ellipse(o.x, o.y, o.rx, o.ry); ctx.fill();
     ctx.strokeStyle = "rgba(30,18,8,.6)";
@@ -1069,9 +1069,9 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     ctx.fillStyle = "rgba(0,0,0,.4)";
     roundRectPath(o.x + 8 * u, o.y + o.h * 0.92, o.w, 10 * u, 6 * u); ctx.fill();
     const g = ctx.createLinearGradient(o.x, o.y, o.x + o.w, o.y);
-    g.addColorStop(0, "#6f6a5e");
-    g.addColorStop(0.5, "#9a9587");
-    g.addColorStop(1, "#5d594f");
+    g.addColorStop(0, "#d8d2c2");
+    g.addColorStop(0.5, "#efe9d8");
+    g.addColorStop(1, "#c9c2ae");
     ctx.fillStyle = g;
     roundRectPath(o.x, o.y, o.w, o.h, 12 * u); ctx.fill();
     ctx.strokeStyle = "rgba(10,16,20,.55)";
@@ -1136,8 +1136,8 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       ctx.translate(x, y);
       ctx.rotate(rot);
       const g = ctx.createLinearGradient(0, 0, 0, h);
-      g.addColorStop(0, "#9a6b3a");
-      g.addColorStop(1, "#75502a");
+      g.addColorStop(0, "#bd8f56");
+      g.addColorStop(1, "#9a7443");
       ctx.fillStyle = g;
       roundRectPath(-w / 2, -h / 2, w, h, 6 * u); ctx.fill();
       ctx.strokeStyle = "rgba(30,18,8,.6)";
@@ -1633,7 +1633,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       ctx.scale(scaleIn, scaleIn);
       ctx.font = `600 ${Math.round(21 * u)}px Bricolage, system-ui, sans-serif`;
       ctx.lineWidth = 4 * u;
-      ctx.strokeStyle = "rgba(8,12,14,.75)";
+      ctx.strokeStyle = "rgba(247,241,222,.9)";
       ctx.strokeText(p.text, 0, 0);
       ctx.fillStyle = p.color;
       ctx.fillText(p.text, 0, 0);
@@ -1641,7 +1641,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
         ctx.font = `500 ${Math.round(11 * u)}px 'SFMono-Regular','Roboto Mono',monospace`;
         ctx.lineWidth = 3 * u;
         ctx.strokeText(p.sub.toUpperCase(), 0, 18 * u);
-        ctx.fillStyle = "#f2e8d7";
+        ctx.fillStyle = "#16140f";
         ctx.fillText(p.sub.toUpperCase(), 0, 18 * u);
       }
       ctx.restore();
@@ -1681,7 +1681,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     if (state.mode === "playing" || state.mode === "caught" || state.mode === "countdown") {
       const frac = clamp(state.roundTime / ROUND_TIME, 0, 1);
       const bw = Math.min(w * 0.4, 280 * u);
-      ctx.fillStyle = "rgba(5,8,10,.5)";
+      ctx.fillStyle = "rgba(22,20,15,.8)";
       roundRectPath(14 * u, 12 * u, bw, 6 * u, 3 * u); ctx.fill();
       ctx.fillStyle = state.roundTime <= 10 ? "#e4573d" : "#f2e8d7";
       if (frac > 0.01) { roundRectPath(14 * u, 12 * u, bw * frac, 6 * u, 3 * u); ctx.fill(); }
@@ -1692,7 +1692,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       ctx.globalAlpha = clamp(4.5 - state.elapsed, 0, 1) * 0.85;
       ctx.textAlign = "center";
       ctx.font = `500 ${Math.round(11 * u)}px 'SFMono-Regular','Roboto Mono',monospace`;
-      ctx.fillStyle = "#f2e8d7";
+      ctx.fillStyle = "#16140f";
       ctx.fillText("DRAG / WASD TO STEER  ·  SPACE TO POUNCE", w / 2, h - 14 * u);
       ctx.globalAlpha = 1;
     }
@@ -1700,13 +1700,13 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     // countdown numerals
     if (state.mode === "countdown") {
       const n = Math.max(1, Math.ceil(state.modeT / 0.6));
-      ctx.fillStyle = "rgba(8,12,14,.35)";
+      ctx.fillStyle = "rgba(247,241,222,.6)";
       ctx.fillRect(0, wallH(), w, h - wallH());
       ctx.textAlign = "center";
       ctx.fillStyle = "#e4573d";
       ctx.font = `400 ${Math.round(92 * u)}px 'Instrument Serif', Georgia, serif`;
       ctx.fillText(String(n), w / 2, h * 0.52);
-      ctx.fillStyle = "rgba(242,232,215,.65)";
+      ctx.fillStyle = "rgba(22,20,15,.65)";
       ctx.font = `500 ${Math.round(10 * u)}px 'SFMono-Regular','Roboto Mono',monospace`;
       ctx.fillText("T O M   I S   R E A D Y", w / 2, h * 0.52 + 30 * u);
     }
@@ -1714,7 +1714,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     // vignette
     const vg = ctx.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.42, w / 2, h / 2, Math.max(w, h) * 0.78);
     vg.addColorStop(0, "rgba(0,0,0,0)");
-    vg.addColorStop(1, "rgba(4,6,8,.38)");
+    vg.addColorStop(1, "rgba(40,30,18,.16)");
     ctx.fillStyle = vg;
     ctx.fillRect(0, 0, w, h);
 

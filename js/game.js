@@ -29,7 +29,7 @@ const BARS = [
 
 const JUDGEMENTS = {
   perfect: { label: "Perfect", color: "#e4573d" },
-  good: { label: "Good", color: "#f2e8d7" },
+  good: { label: "Good", color: "#16140f" },
   miss: { label: "Miss", color: "#a15c48" }
 };
 
@@ -228,7 +228,7 @@ export function initGame(sound, { onFinish } = {}) {
         vy: -Math.random() * 180 - 30,
         life: 0.4 + Math.random() * 0.4,
         age: 0,
-        color: perfect ? "#e4573d" : "#f2e8d7",
+        color: perfect ? "#e4573d" : "#16140f",
         size: 1 + Math.random() * 2.5
       });
     }
@@ -305,9 +305,9 @@ export function initGame(sound, { onFinish } = {}) {
 
     // room
     const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, "#161310");
-    bg.addColorStop(0.55, "#120f0c");
-    bg.addColorStop(1, "#0e0c0a");
+    bg.addColorStop(0, "#f4ecd9");
+    bg.addColorStop(0.55, "#efe5cf");
+    bg.addColorStop(1, "#e9dec8");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
@@ -320,7 +320,7 @@ export function initGame(sound, { onFinish } = {}) {
 
     // side typography
     ctx.save();
-    ctx.fillStyle = "rgba(242,232,215,.07)";
+    ctx.fillStyle = "rgba(22,20,15,.16)";
     ctx.font = "600 10px 'SFMono-Regular', 'Roboto Mono', monospace";
     ctx.letterSpacing = "3px";
     ctx.translate(24, h - 20);
@@ -329,9 +329,9 @@ export function initGame(sound, { onFinish } = {}) {
     ctx.restore();
 
     // lane bed
-    ctx.fillStyle = "rgba(255,255,255,.018)";
+    ctx.fillStyle = "rgba(22,20,15,.045)";
     ctx.fillRect(field.x, 0, field.w, h);
-    ctx.strokeStyle = "rgba(242,232,215,.11)";
+    ctx.strokeStyle = "rgba(22,20,15,.14)";
     ctx.lineWidth = 1;
     for (let i = 0; i <= 4; i++) {
       const x = Math.round(field.x + i * laneW) + 0.5;
@@ -354,7 +354,7 @@ export function initGame(sound, { onFinish } = {}) {
     // beat lines rising with the music
     if (state.mode === "running") {
       const beat = (state.elapsed / BEAT) % 1;
-      ctx.strokeStyle = "rgba(242,232,215,.045)";
+      ctx.strokeStyle = "rgba(22,20,15,.06)";
       for (let i = 0; i < 4; i++) {
         const y = hitY - ((i + 1 - beat) / 4) * hitY;
         ctx.beginPath(); ctx.moveTo(field.x, y); ctx.lineTo(field.x + field.w, y); ctx.stroke();
@@ -366,9 +366,9 @@ export function initGame(sound, { onFinish } = {}) {
     ctx.textAlign = "center";
     for (let i = 0; i < 4; i++) {
       const x = field.x + laneW * (i + 0.5);
-      ctx.fillStyle = state.lanePress[i] > 0 ? "#e4573d" : "rgba(242,232,215,.28)";
+      ctx.fillStyle = state.lanePress[i] > 0 ? "#e4573d" : "rgba(22,20,15,.42)";
       ctx.fillText(LANE_KEYS[i].toUpperCase(), x, h - 22);
-      ctx.fillStyle = "rgba(242,232,215,.05)";
+      ctx.fillStyle = "rgba(22,20,15,.12)";
       ctx.fillRect(field.x + i * laneW + 2, h - 42, laneW - 4, 3);
       if (state.lanePress[i] > 0) {
         ctx.fillStyle = "rgba(214,60,38,.8)";
@@ -407,13 +407,13 @@ export function initGame(sound, { onFinish } = {}) {
       ctx.shadowColor = "rgba(214,60,38,.6)";
       ctx.shadowBlur = 16;
       const ng = ctx.createLinearGradient(0, y - nh / 2, 0, y + nh / 2);
-      ng.addColorStop(0, "#f7f1de");
-      ng.addColorStop(1, "#d8cbb0");
+      ng.addColorStop(0, "#332e24");
+      ng.addColorStop(1, "#16140f");
       ctx.fillStyle = ng;
       roundRect(ctx, x - nw / 2, y - nh / 2, nw, nh, 3);
       ctx.fill();
       ctx.shadowBlur = 0;
-      ctx.fillStyle = "rgba(11,15,19,.22)";
+      ctx.fillStyle = "rgba(214,60,38,.9)";
       ctx.fillRect(x - nw / 2 + 4, y + nh / 2 - 3, nw - 8, 1);
       ctx.restore();
     }
@@ -447,24 +447,24 @@ export function initGame(sound, { onFinish } = {}) {
     // countdown
     if (state.mode === "running" && state.elapsed < 0) {
       const n = Math.ceil(-state.elapsed);
-      ctx.fillStyle = "rgba(11,15,19,.45)";
+      ctx.fillStyle = "rgba(247,241,222,.65)";
       ctx.fillRect(0, 0, w, h);
       ctx.fillStyle = "#e4573d";
       ctx.font = "400 84px 'Instrument Serif', Georgia, serif";
       ctx.textAlign = "center";
       ctx.fillText(String(n), w / 2, h / 2 + 24);
-      ctx.fillStyle = "rgba(242,232,215,.55)";
+      ctx.fillStyle = "rgba(22,20,15,.65)";
       ctx.font = "500 9px 'SFMono-Regular', 'Roboto Mono', monospace";
       ctx.fillText("READY", w / 2, h / 2 + 58);
     }
 
     // idle decoration
     if (state.mode === "idle") {
-      ctx.fillStyle = "rgba(242,232,215,.05)";
+      ctx.fillStyle = "rgba(22,20,15,.12)";
       ctx.font = "400 100px 'Instrument Serif', Georgia, serif";
       ctx.textAlign = "center";
       ctx.fillText("TOM", w / 2, h * 0.45);
-      ctx.fillStyle = "rgba(214,60,38,.42)";
+      ctx.fillStyle = "rgba(214,60,38,.75)";
       ctx.font = "500 10px 'SFMono-Regular', 'Roboto Mono', monospace";
       ctx.fillText("THE CAT CONCERTO · 1947", w / 2, h * 0.53);
     }

@@ -801,7 +801,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .game-stat span { font: 500 8px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); }
 .game-stat strong { font: 500 17px/1 var(--font-mono); letter-spacing: 0.04em; color: var(--cream); font-variant-numeric: tabular-nums; }
 .game-stat:nth-child(2) strong { color: var(--butter); }
-.game-stage { position: relative; aspect-ratio: 16 / 8.4; width: 100%; overflow: hidden; background: #14120e; }
+.game-stage { position: relative; aspect-ratio: 16 / 8.4; width: 100%; overflow: hidden; background: #f2e8d7; }
 #rhythm { width: 100%; height: 100%; touch-action: none; cursor: pointer; }
 #rhythm:focus-visible { outline-offset: -4px; }
 .game-cover, .game-result {
@@ -873,7 +873,7 @@ kbd {
 .chase-hud .game-stat:nth-child(3) { text-align: center; }
 .chase-hud .game-stat:nth-child(3) strong { color: var(--cream); }
 .chase-hud .game-stat strong.is-low { color: var(--tomato); }
-.chase-stage { aspect-ratio: 16 / 9; background: #10181c; }
+.chase-stage { aspect-ratio: 16 / 9; background: #f2e8d7; }
 #tomChase { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
 #tomChase:focus-visible { outline-offset: -4px; }
 .chase-control {
@@ -1258,10 +1258,10 @@ body {
 }
 .hero { background: #14120e; }
 .site-header.is-scrolled {
-  background: #14120e;
+  background: #efe5cf;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  border-bottom: 2px solid #f2e8d7;
+  border-bottom: 2px solid #16140f;
 }
 .button--primary:hover, .button--ghost:hover { transform: none; }
 .button--primary:hover { background: var(--tomato); color: #f6efe0; }
@@ -1326,27 +1326,21 @@ body {
 
 /* game shells stay ink-dark panels on the paper, with hard offset shadows */
 .game-shell {
-  --cream: #f2e8d7;
-  --cream-2: #e6d9c4;
-  --muted: #a99f90;
-  --muted-2: #7d766b;
-  --night: #14120e;
-  --line: rgba(242, 232, 215, 0.14);
-  --line-strong: rgba(242, 232, 215, 0.3);
-  background: #14120e;
+  background: #f7f1de;
   border: 2px solid #16140f;
   box-shadow: 10px 10px 0 rgba(22, 20, 15, 0.9);
 }
 .game-cover, .game-result {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: rgba(16, 14, 11, 0.92);
+  background: rgba(247, 241, 222, 0.94);
 }
 .chase-control {
   border-radius: 0;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: rgba(20, 18, 14, 0.9);
+  background: rgba(247, 241, 222, 0.94);
+  color: #16140f;
 }
 .chase-pounce { border-radius: 0; }
 
@@ -1405,14 +1399,26 @@ body {
 .button--ghost:hover { background: rgba(22, 20, 15, 0.08); }
 .site-footer { background: #14120e; }
 
+/* scrolled nav + mobile dock sit on the paper system */
+.site-header.is-scrolled .brand__mark,
+.site-header.is-scrolled .brand__text strong { color: #16140f; }
+.site-header.is-scrolled .brand__text small { color: #57503f; }
+.site-header.is-scrolled .site-nav a { color: #57503f; }
+.site-header.is-scrolled .site-nav a:hover,
+.site-header.is-scrolled .site-nav a.is-active { color: #16140f; }
+.site-header.is-scrolled .sound-toggle { color: #16140f; border-color: rgba(22, 20, 15, 0.4); }
+.site-header.is-scrolled .sound-toggle:hover { background: rgba(22, 20, 15, 0.07); color: #16140f; }
+.mobile-dock a { color: #57503f; }
+.mobile-dock a:hover, .mobile-dock a.is-active { color: #16140f; background: rgba(22, 20, 15, 0.06); }
+
 /* footer and dock: solid ink, no blur */
 .site-footer { border-top: 3px solid var(--tomato); }
 .mobile-dock {
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
-  background: #14120e;
+  background: #efe5cf;
   box-shadow: none;
-  border-top: 2px solid #f2e8d7;
+  border-top: 2px solid #16140f;
 }
 
 @media (prefers-reduced-motion: reduce) {
