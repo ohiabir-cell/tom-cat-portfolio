@@ -866,6 +866,58 @@ kbd {
 .game-foot__hint { color: var(--teal) !important; }
 
 /* ---------------------------------------------------------
+   Cheese chase
+--------------------------------------------------------- */
+.chase-hud { grid-template-columns: repeat(4, 1fr); }
+.chase-hud .game-stat:nth-child(2) { text-align: center; }
+.chase-hud .game-stat:nth-child(3) { text-align: center; }
+.chase-hud .game-stat:nth-child(3) strong { color: var(--cream); }
+.chase-hud .game-stat strong.is-low { color: var(--tomato); }
+.chase-stage { aspect-ratio: 16 / 9; background: #10181c; }
+#tomChase { width: 100%; height: 100%; display: block; touch-action: none; cursor: crosshair; }
+#tomChase:focus-visible { outline-offset: -4px; }
+.chase-control {
+  position: absolute;
+  z-index: 6;
+  border: 1px solid var(--line-strong);
+  background: rgba(11, 15, 19, 0.72);
+  color: var(--cream);
+  font: 500 9px/1 var(--font-mono);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.25s ease, visibility 0.25s, background 0.2s, transform 0.12s;
+}
+.chase-control.is-visible { opacity: 1; visibility: visible; pointer-events: auto; }
+.chase-pause {
+  top: 12px;
+  right: 12px;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 11px;
+  letter-spacing: 0;
+}
+.chase-pounce {
+  right: 14px;
+  bottom: 14px;
+  min-height: 52px;
+  padding: 0 22px;
+  border-radius: 999px;
+  border-color: rgba(233, 189, 103, 0.65);
+  background: rgba(11, 15, 19, 0.78);
+  color: var(--butter);
+  font-size: 10px;
+}
+.chase-pounce:active { transform: scale(0.94); background: var(--butter); color: var(--night); }
+.chase-pause:hover, .chase-pounce:hover { background: var(--cream); color: var(--night); }
+.chase-pause-overlay { z-index: 7; }
+
+/* ---------------------------------------------------------
    Legacy reel
 --------------------------------------------------------- */
 .reel-controls { display: flex; gap: 7px; flex: none; }
@@ -1177,6 +1229,12 @@ body.is-ready .hero__line:nth-child(2) > span { animation-delay: 0.32s; }
   .game-result__actions .button { width: 100%; }
   .reel-controls { display: none; }
   .section__head--row { display: block; }
+}
+
+@media (max-width: 760px) {
+  .chase-stage { aspect-ratio: 4 / 4.4; }
+  .chase-hud { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+  .chase-pounce { min-height: 56px; padding: 0 24px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

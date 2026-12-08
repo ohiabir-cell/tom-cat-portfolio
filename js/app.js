@@ -72,6 +72,7 @@ const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 const sound = new SoundEngine();
 let stage = null;
 let game = null;
+let tomChase = null;
 let currentMood = "smug";
 let quoteIndex = 0;
 let voiceTimer = 0;
@@ -123,6 +124,26 @@ async function boot() {
     if (start) {
       start.disabled = true;
       start.textContent = "Stage unavailable";
+    }
+  }
+
+  try {
+    const chaseModule = await import("./chase.js");
+    tomChase = chaseModule.initTomChase(sound, {
+      onFinish: ({ rank }) => {
+        if (rank === "S" || rank === "A") stage?.celebrate();
+      },
+      onCatch: () => {
+        stage?.setMood?.("feral");
+      }
+    });
+    window.__tomChase = tomChase;
+  } catch (error) {
+    console.warn("Chase game unavailable:", error);
+    const start = $("#startChase");
+    if (start) {
+      start.disabled = true;
+      start.textContent = "Kitchen unavailable";
     }
   }
 

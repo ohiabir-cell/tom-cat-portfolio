@@ -206,4 +206,26 @@ export class SoundEngine {
     const notes = [392, 349.23, 293.66];
     notes.forEach((f, i) => this.piano(f, 0.7, i * 0.16));
   }
+
+  squeak() {
+    if (!this.live) return;
+    this.tone({ type: "sine", from: 880, to: 1480, duration: 0.09, gain: 0.07 });
+    this.tone({ type: "sine", from: 1240, to: 760, duration: 0.08, gain: 0.05, delay: 0.08 });
+  }
+
+  whoosh() {
+    if (!this.live) return;
+    this.tone({ type: "sawtooth", from: 720, to: 170, duration: 0.2, gain: 0.07, filter: { type: "bandpass", frequency: 950, Q: 1.1 } });
+  }
+
+  thud() {
+    if (!this.live) return;
+    this.tone({ type: "sine", from: 140, to: 52, duration: 0.18, gain: 0.14, filter: { type: "lowpass", frequency: 420 } });
+  }
+
+  pop() {
+    if (!this.live) return;
+    this.tone({ type: "sine", from: 980, to: 520, duration: 0.07, gain: 0.08 });
+    this.tick(1180, 0.04, 0.05);
+  }
 }

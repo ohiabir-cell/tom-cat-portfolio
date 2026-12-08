@@ -433,6 +433,62 @@
     </div>
   </section>
 
+  <section class="section chase-section" id="chase">
+    <div class="section__head" data-reveal>
+      <p class="kicker"><span class="kicker__dot"></span>Playable interlude <span>/</span> 02</p>
+      <h2>The Great <em>Cheese Chase.</em></h2>
+      <p class="section__intro">Sixty seconds. One cat, one mouse, three holes, and a wedge of cheese nobody should have left unsupervised. Corner Jerry before he uses them.</p>
+    </div>
+
+    <div class="game-shell chase-shell" data-reveal>
+      <div class="game-hud chase-hud">
+        <div class="game-stat"><span>Score</span><strong id="chaseScore">000000</strong></div>
+        <div class="game-stat"><span>Caught</span><strong id="chaseCaught">00</strong></div>
+        <div class="game-stat"><span>Time</span><strong id="chaseTime">60</strong></div>
+        <div class="game-stat game-stat--right"><span>Best</span><strong id="chaseBest">000000</strong></div>
+      </div>
+
+      <div class="game-stage chase-stage" id="chaseStage">
+        <canvas id="tomChase" tabindex="0" role="application" aria-label="Chase game. Steer Tom with the pointer, touch, or W A S D and arrow keys. Press Space, double-tap, or the Pounce button to pounce on Jerry."></canvas>
+        <button class="chase-control chase-pause" id="chasePause" type="button" aria-label="Pause the chase">❚❚</button>
+        <button class="chase-control chase-pounce" id="chasePounce" type="button" aria-label="Pounce">Pounce</button>
+        <div class="game-cover" id="chaseCover">
+          <div class="game-cover__inner">
+            <p class="game-cover__eyebrow">A sixty-second ambush</p>
+            <h3>Dinner is<br><em>one inch away.</em></h3>
+            <p class="game-cover__copy">Steer Tom, cut off Jerry's route to the cheese, and pounce when he commits. He knows every hole in this kitchen.</p>
+            <div class="key-row" aria-hidden="true"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><kbd>Space</kbd></div>
+            <button class="button button--primary button--game" id="startChase" type="button">Begin the hunt</button>
+            <p class="game-cover__note">Sound optional <span>·</span> 60 seconds <span>·</span> Jerry remembers every exit</p>
+          </div>
+        </div>
+        <div class="game-cover chase-pause-overlay is-hidden" id="chasePauseOverlay" aria-label="Chase paused">
+          <div class="game-cover__inner">
+            <p class="game-cover__eyebrow">Intermission</p>
+            <h3>Tom is<br><em>recalculating.</em></h3>
+            <p class="game-cover__copy">Jerry is using the break to rehearse his escape.</p>
+            <button class="button button--primary button--game" id="resumeChase" type="button">Resume the hunt</button>
+          </div>
+        </div>
+        <div class="game-result" id="chaseResult" hidden>
+          <p class="game-result__eyebrow">The chase is complete</p>
+          <p class="game-result__rank" id="chaseRank">B</p>
+          <h3 id="chaseTitle">Dinner delayed, not denied.</h3>
+          <p class="game-result__stats" id="chaseStats">1 catch · 0 near misses · 0 hole escapes</p>
+          <div class="game-result__actions">
+            <button class="button button--primary button--small" id="playAgainChase" type="button">Rematch</button>
+            <button class="button button--ghost button--small" id="closeChase" type="button">Back to the file</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="game-foot">
+        <p><span class="game-foot__dot"></span> Drag, steer with the mouse, or use <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd>. <kbd>Space</kbd> pounces.</p>
+        <p class="game-foot__hint" id="chaseHint">Press start. Jerry has already found three exits.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section legacy" id="legacy">
     <div class="section__head section__head--row" data-reveal>
       <div>
