@@ -1256,7 +1256,18 @@ body {
   background-image: radial-gradient(rgba(244, 236, 217, 0.045) 1px, transparent 1.4px);
   background-size: 22px 22px;
 }
-.hero { background: #14120e; }
+.hero {
+  --cream: #1d1a15;
+  --cream-2: #33302a;
+  --muted: #57503f;
+  --muted-2: #6e6350;
+  --night: #efe5cf;
+  --line: rgba(29, 26, 21, 0.18);
+  --line-strong: rgba(29, 26, 21, 0.42);
+  background-color: #efe5cf;
+  background-image: radial-gradient(rgba(22, 20, 15, 0.055) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+}
 .site-header.is-scrolled {
   background: #efe5cf;
   -webkit-backdrop-filter: none;
@@ -1272,6 +1283,7 @@ body {
   color: var(--tomato);
 }
 .stage-hint, .tom-voice {
+  color: #f2e8d7;
   border-radius: 0;
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
@@ -1303,8 +1315,8 @@ body {
 .section {
   --cream: #1d1a15;
   --cream-2: #33302a;
-  --muted: #6e6350;
-  --muted-2: #8d8172;
+  --muted: #57503f;
+  --muted-2: #6e6350;
   --night: #efe5cf;
   --night-2: #e9dec8;
   --night-3: #e2d5ba;
@@ -1420,6 +1432,32 @@ body {
   box-shadow: none;
   border-top: 2px solid #16140f;
 }
+
+/* header over the light hero + readable small text */
+.site-header .brand__mark, .site-header .brand__text strong { color: #16140f; }
+.site-header .brand__text small { color: #57503f; }
+.site-header .site-nav a { color: #57503f; }
+.site-header .site-nav a:hover, .site-header .site-nav a.is-active { color: #16140f; }
+.site-header .sound-toggle { color: #16140f; border-color: rgba(22, 20, 15, 0.4); }
+.site-header .sound-toggle:hover { color: #16140f; background: rgba(22, 20, 15, 0.07); }
+.hero__vignette { display: none; }
+.loader { background: #efe5cf; }
+.loader__mark { color: #16140f; }
+.loader__track { background: rgba(22, 20, 15, 0.2); }
+.kicker { font-size: 10px; }
+.brand__text small { font-size: 10px; }
+.site-nav a { font-size: 12px; }
+.game-stat span { font-size: 10px; }
+.game-foot p { font-size: 10.5px; }
+.mood__hint { font-size: 9.5px; }
+.mood-picker__label { font-size: 10px; }
+.skill__evidence { font-size: 10px; }
+.reel-hint { font-size: 10px; }
+.tom-voice__label { font-size: 10px; }
+.section__intro { line-height: 1.7; }
+.hero { color: #1d1a15; }
+.hero__deck { color: #4c4433; }
+.hero__line--outline { -webkit-text-stroke: 1.5px rgba(22, 20, 15, 0.7); }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

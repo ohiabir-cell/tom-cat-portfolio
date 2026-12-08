@@ -45,7 +45,7 @@ export function createStage(canvas, options = {}) {
   /* ---------------- platform ---------------- */
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(7, 64),
-    new THREE.MeshStandardMaterial({ color: 0x10161b, roughness: 0.94, metalness: 0.05 })
+    new THREE.MeshStandardMaterial({ color: 0xe3d3ae, roughness: 0.94, metalness: 0.05 })
   );
   floor.rotation.x = -Math.PI / 2;
   floor.position.y = -0.002;
@@ -59,7 +59,7 @@ export function createStage(canvas, options = {}) {
 
   const plinth = new THREE.Mesh(
     new THREE.CylinderGeometry(1.82, 2.02, 0.22, 72),
-    new THREE.MeshPhysicalMaterial({ color: 0x1b242b, roughness: 0.56, metalness: 0.18, clearcoat: 0.25 })
+    new THREE.MeshPhysicalMaterial({ color: 0xd8c8a6, roughness: 0.56, metalness: 0.18, clearcoat: 0.25 })
   );
   plinth.position.y = 0.11;
   plinth.castShadow = true;
@@ -68,14 +68,14 @@ export function createStage(canvas, options = {}) {
 
   const plinthTop = new THREE.Mesh(
     new THREE.CylinderGeometry(1.78, 1.78, 0.025, 72),
-    new THREE.MeshStandardMaterial({ color: 0x25323a, roughness: 0.8 })
+    new THREE.MeshStandardMaterial({ color: 0xe9ddc2, roughness: 0.8 })
   );
   plinthTop.position.y = 0.225;
   plinthTop.receiveShadow = true;
   world.add(plinthTop);
 
   /* ---------------- lights ---------------- */
-  const hemi = new THREE.HemisphereLight(0xffe5c2, 0x1a2730, 1.3);
+  const hemi = new THREE.HemisphereLight(0xffe5c2, 0xd8c8a6, 1.15);
   scene.add(hemi);
 
   const key = new THREE.DirectionalLight(0xffd6a3, 3.1);
@@ -524,7 +524,7 @@ function makeBlueprint() {
   const group = new THREE.Group();
   const backing = new THREE.Mesh(
     new THREE.BoxGeometry(1.46, 1.08, 0.035),
-    new THREE.MeshStandardMaterial({ color: 0x2a3035, roughness: 0.8 })
+    new THREE.MeshStandardMaterial({ color: 0x16140f, roughness: 0.8 })
   );
   group.add(backing);
   const paper = new THREE.Mesh(
