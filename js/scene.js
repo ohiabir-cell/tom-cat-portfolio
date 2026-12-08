@@ -1,12 +1,6 @@
 import * as THREE from "../vendor/three.module.min.js";
+import { buildTom } from "./tom-model.js";
 
-const FUR = 0x7489a0;
-const FUR_DARK = 0x62778d;
-const WHITE = 0xf1e8d9;
-const INK = 0x232326;
-const PINK = 0xd89a96;
-const IRIS = 0xc7d653;
-const RED = 0xc8493d;
 const GOLD = 0xd9af62;
 
 const MOODS = {
@@ -47,23 +41,6 @@ export function createStage(canvas, options = {}) {
 
   const world = new THREE.Group();
   scene.add(world);
-
-  /* ---------------- materials ---------------- */
-  const furMat = new THREE.MeshPhysicalMaterial({
-    color: FUR, roughness: 0.62, clearcoat: 0.18, clearcoatRoughness: 0.5
-  });
-  const furDarkMat = new THREE.MeshPhysicalMaterial({
-    color: FUR_DARK, roughness: 0.7, clearcoat: 0.12, clearcoatRoughness: 0.6
-  });
-  const whiteMat = new THREE.MeshPhysicalMaterial({
-    color: WHITE, roughness: 0.78, clearcoat: 0.1, clearcoatRoughness: 0.7
-  });
-  const inkMat = new THREE.MeshStandardMaterial({ color: INK, roughness: 0.45 });
-  const irisMat = new THREE.MeshPhysicalMaterial({ color: IRIS, roughness: 0.25, clearcoat: 1 });
-  const pupilMat = new THREE.MeshStandardMaterial({ color: 0x0b0c0d, roughness: 0.3 });
-  const pinkMat = new THREE.MeshStandardMaterial({ color: PINK, roughness: 0.8 });
-  const redMat = new THREE.MeshPhysicalMaterial({ color: RED, roughness: 0.55, clearcoat: 0.4 });
-  const goldMat = new THREE.MeshStandardMaterial({ color: GOLD, roughness: 0.35, metalness: 0.65 });
 
   /* ---------------- platform ---------------- */
   const floor = new THREE.Mesh(
@@ -140,253 +117,25 @@ export function createStage(canvas, options = {}) {
   scene.add(moodLight);
 
   /* ---------------- Tom ---------------- */
-  const tom = new THREE.Group();
+  const built = buildTom();
+  const tom = built.group;
   tom.position.set(0, 0.23, 0);
   world.add(tom);
 
-  const bodyRig = new THREE.Group();
-  tom.add(bodyRig);
+  const rig = built.rig;
+  const bodyRig = rig.body;
+  const headRig = rig.head;
+  const eyeGroups = rig.eyes;
+  const brows = rig.brows;
+  const smile = rig.smile;
+  const openMouth = rig.openMouth;
+  const grit = rig.grit;
+  const armRigs = rig.arms;
+  const tail = rig.tail;
 
-  const torso = new THREE.Mesh(makeBodyGeometry(), furMat);
-  torso.position.y = 0.82;
-  torso.castShadow = true;
-  torso.receiveShadow = true;
-  bodyRig.add(torso);
-
-  const chest = new THREE.Mesh(new THREE.SphereGeometry(0.5, 32, 24), whiteMat);
-  chest.position.set(0, 1.42, 0.35);
-  chest.scale.set(0.92, 1.35, 0.62);
-  chest.castShadow = true;
-  bodyRig.add(chest);
-
-  // legs
-  for (const side of [-1, 1]) {
-    const leg = new THREE.Mesh(new THREE.CapsuleGeometry(0.155, 0.38, 6, 12), furMat);
-    leg.position.set(side * 0.29, 0.58, 0.02);
-    leg.castShadow = true;
-    bodyRig.add(leg);
-
-    const foot = new THREE.Mesh(new THREE.SphereGeometry(0.2, 24, 16), whiteMat);
-    foot.position.set(side * 0.29, 0.17, 0.14);
-    foot.scale.set(1.08, 0.58, 1.45);
-    foot.castShadow = true;
-    bodyRig.add(foot);
-  }
-
-  // tail
-  const tail = new THREE.Group();
-  tail.position.set(-0.3, 1.15, -0.45);
-  bodyRig.add(tail);
-
-  const tailCurve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(0, 0, 0),
-    new THREE.Vector3(-0.17, 0.3, 0.03),
-    new THREE.Vector3(-0.36, 0.62, 0.06),
-    new THREE.Vector3(-0.52, 0.95, 0.05),
-    new THREE.Vector3(-0.5, 1.22, 0),
-    new THREE.Vector3(-0.32, 1.4, -0.05)
-  ]);
-  const tailMesh = new THREE.Mesh(
-    new THREE.TubeGeometry(tailCurve, 28, 0.075, 8, false),
-    furMat
-  );
-  tailMesh.castShadow = true;
-  tail.add(tailMesh);
-
-  const tailTip = new THREE.Mesh(new THREE.SphereGeometry(0.088, 16, 12), whiteMat);
-  tailTip.position.copy(tailCurve.getPoint(1));
-  tailTip.castShadow = true;
-  tail.add(tailTip);
-
-  // arms
-  const armRigs = {};
-  for (const side of [-1, 1]) {
-    const shoulder = new THREE.Group();
-    shoulder.position.set(side * 0.59, 2.24, 0.05);
-    shoulder.rotation.z = side < 0 ? -0.12 : 0.12;
-    bodyRig.add(shoulder);
-
-    const upper = new THREE.Mesh(new THREE.CapsuleGeometry(0.115, 0.2, 5, 12), furMat);
-    upper.position.y = -0.18;
-    upper.castShadow = true;
-    shoulder.add(upper);
-
-    const elbow = new THREE.Group();
-    elbow.position.y = -0.37;
-    elbow.rotation.z = side < 0 ? 0.16 : -0.16;
-    shoulder.add(elbow);
-
-    const fore = new THREE.Mesh(new THREE.CapsuleGeometry(0.10, 0.2, 5, 12), furMat);
-    fore.position.y = -0.17;
-    fore.castShadow = true;
-    elbow.add(fore);
-
-    const paw = new THREE.Mesh(new THREE.SphereGeometry(0.145, 20, 14), whiteMat);
-    paw.position.y = -0.37;
-    paw.scale.set(1, 1.08, 1.18);
-    paw.castShadow = true;
-    elbow.add(paw);
-
-    armRigs[side < 0 ? "left" : "right"] = { shoulder, elbow, paw, baseZ: shoulder.rotation.z, baseElbow: elbow.rotation.z };
-  }
-
-  // head
-  const headRig = new THREE.Group();
-  headRig.position.set(0, 2.99, 0);
-  bodyRig.add(headRig);
-
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.68, 40, 30), furMat);
-  head.scale.set(1.02, 0.96, 0.94);
-  head.castShadow = true;
-  head.receiveShadow = true;
-  headRig.add(head);
-
-  // cheeks and muzzle
-  const muzzle = new THREE.Group();
-  muzzle.position.set(0, -0.13, 0.47);
-  headRig.add(muzzle);
-
-  for (const side of [-1, 1]) {
-    const cheek = new THREE.Mesh(new THREE.SphereGeometry(0.27, 28, 20), whiteMat);
-    cheek.position.set(side * 0.15, -0.05, 0.13);
-    cheek.scale.set(1.02, 0.86, 0.82);
-    cheek.castShadow = true;
-    muzzle.add(cheek);
-  }
-  const chin = new THREE.Mesh(new THREE.SphereGeometry(0.19, 24, 18), whiteMat);
-  chin.position.set(0, -0.19, 0.12);
-  chin.scale.set(1.12, 0.8, 0.8);
-  muzzle.add(chin);
-
-  const nose = new THREE.Mesh(new THREE.SphereGeometry(0.072, 18, 14), inkMat);
-  nose.position.set(0, 0.035, 0.31);
-  nose.scale.set(1.25, 0.78, 0.75);
-  muzzle.add(nose);
-
-  // mouth shapes
-  const smile = new THREE.Mesh(makeMouthGeometry(), inkMat);
-  smile.position.set(0, -0.075, 0.305);
-  muzzle.add(smile);
-
-  const openMouth = new THREE.Mesh(new THREE.SphereGeometry(0.078, 18, 14), new THREE.MeshBasicMaterial({ color: 0x1a1416 }));
-  openMouth.position.set(0, -0.09, 0.29);
-  openMouth.scale.set(1.05, 0.8, 0.4);
+  smile.visible = true;
   openMouth.visible = false;
-  muzzle.add(openMouth);
-
-  const grit = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.028, 0.018), whiteMat);
-  grit.position.set(0, -0.085, 0.312);
   grit.visible = false;
-  muzzle.add(grit);
-
-  // eyes
-  const eyeGroups = [];
-  for (const side of [-1, 1]) {
-    const eye = new THREE.Group();
-    eye.position.set(side * 0.255, 0.145, 0.49);
-    headRig.add(eye);
-    eyeGroups.push(eye);
-
-    const white = new THREE.Mesh(new THREE.SphereGeometry(0.175, 28, 22), whiteMat);
-    white.scale.set(1.12, 1.32, 0.54);
-    white.castShadow = true;
-    eye.add(white);
-
-    const iris = new THREE.Mesh(new THREE.SphereGeometry(0.082, 24, 18), irisMat);
-    iris.position.z = 0.085;
-    iris.scale.set(1, 1.18, 0.45);
-    eye.add(iris);
-
-    const pupil = new THREE.Mesh(new THREE.SphereGeometry(0.038, 18, 14), pupilMat);
-    pupil.position.z = 0.108;
-    pupil.scale.set(1, 1.45, 0.4);
-    eye.add(pupil);
-
-    const glint = new THREE.Mesh(new THREE.SphereGeometry(0.014, 10, 8), new THREE.MeshBasicMaterial({ color: 0xffffff }));
-    glint.position.set(side * 0.014, 0.028, 0.122);
-    eye.add(glint);
-
-    eye.userData = { iris, pupil };
-  }
-
-  // white blaze between the eyes
-  const blaze = new THREE.Mesh(new THREE.SphereGeometry(0.12, 20, 16), whiteMat);
-  blaze.position.set(0, 0.30, 0.52);
-  blaze.scale.set(0.72, 1.5, 0.22);
-  headRig.add(blaze);
-
-  // brows
-  const brows = [];
-  for (const side of [-1, 1]) {
-    const browPivot = new THREE.Group();
-    browPivot.position.set(side * 0.255, 0.375, 0.59);
-    headRig.add(browPivot);
-    const brow = new THREE.Mesh(new THREE.CapsuleGeometry(0.038, 0.2, 4, 10), inkMat);
-    brow.rotation.z = Math.PI / 2;
-    brow.scale.z = 0.7;
-    browPivot.add(brow);
-    brows.push({ pivot: browPivot, side });
-  }
-
-  // ears
-  for (const side of [-1, 1]) {
-    const earPivot = new THREE.Group();
-    earPivot.position.set(side * 0.43, 0.51, -0.02);
-    earPivot.rotation.z = side * -0.2;
-    headRig.add(earPivot);
-
-    const ear = new THREE.Mesh(new THREE.ConeGeometry(0.33, 0.64, 24), furMat);
-    ear.scale.z = 0.58;
-    ear.position.y = 0.18;
-    ear.castShadow = true;
-    earPivot.add(ear);
-
-    const inner = new THREE.Mesh(new THREE.ConeGeometry(0.185, 0.38, 20), pinkMat);
-    inner.scale.z = 0.3;
-    inner.position.set(0, 0.16, 0.15);
-    earPivot.add(inner);
-
-    earPivot.userData = { baseZ: earPivot.rotation.z, side };
-    headRig.userData[side < 0 ? "leftEar" : "rightEar"] = earPivot;
-  }
-
-  // whiskers
-  const whiskerGroup = new THREE.Group();
-  whiskerGroup.position.set(0, -0.13, 0.52);
-  headRig.add(whiskerGroup);
-  const whiskerPositions = [];
-  for (const side of [-1, 1]) {
-    for (let i = 0; i < 3; i++) {
-      const y = 0.035 - i * 0.035;
-      whiskerPositions.push(
-        side * 0.17, y, 0.19,
-        side * (0.72 + i * 0.035), y + (i - 1) * 0.085, 0.24
-      );
-    }
-  }
-  const whiskerGeo = new THREE.BufferGeometry();
-  whiskerGeo.setAttribute("position", new THREE.Float32BufferAttribute(whiskerPositions, 3));
-  const whiskers = new THREE.LineSegments(
-    whiskerGeo,
-    new THREE.LineBasicMaterial({ color: 0x34302c, transparent: true, opacity: 0.62 })
-  );
-  whiskerGroup.add(whiskers);
-
-  // bow tie
-  const bow = new THREE.Group();
-  bow.position.set(0, 2.48, 0.45);
-  bodyRig.add(bow);
-  for (const side of [-1, 1]) {
-    const wing = new THREE.Mesh(new THREE.ConeGeometry(0.15, 0.27, 3), redMat);
-    wing.rotation.z = side * Math.PI / 2;
-    wing.position.x = side * 0.15;
-    wing.scale.z = 0.55;
-    wing.castShadow = true;
-    bow.add(wing);
-  }
-  const knot = new THREE.Mesh(new THREE.SphereGeometry(0.068, 16, 12), redMat);
-  knot.castShadow = true;
-  bow.add(knot);
 
   /* ---------------- props ---------------- */
   const blueprint = makeBlueprint();
@@ -522,14 +271,14 @@ export function createStage(canvas, options = {}) {
 
     if (width > 900) {
       tom.position.x = 1.55;
-      camera.position.set(0, 2.38, 7.35);
-      camera.lookAt(0.78, 2.05, 0);
+      camera.position.set(0, 2.46, 7.85);
+      camera.lookAt(0.78, 2.18, 0);
     } else {
       tom.position.x = 0;
       const aspect = width / height;
-      const distance = aspect > 1.2 ? 7.6 : 7.2;
-      camera.position.set(0, 2.3, distance);
-      camera.lookAt(0, 2.05, 0);
+      const distance = aspect > 1.2 ? 8.05 : 7.75;
+      camera.position.set(0, 2.42, distance);
+      camera.lookAt(0, 2.2, 0);
     }
     camera.updateProjectionMatrix();
 
@@ -548,6 +297,7 @@ export function createStage(canvas, options = {}) {
     if (!MOODS[name]) return;
     mood = name;
     moodTarget = { ...MOODS[name] };
+    moodCurrent.mouth = MOODS[name].mouth;
     targetMoodLight = new THREE.Color(MOODS[name].light);
     blinkStart = time;
     if (mood !== "smug") targetYaw = THREE.MathUtils.clamp(targetYaw + 0.02, -0.62, 0.62);
@@ -563,12 +313,18 @@ export function createStage(canvas, options = {}) {
     for (const eye of eyeGroups) {
       eye.scale.y = eyeOpen;
       const pupil = eye.userData.pupil;
-      pupil.scale.y = 1.45 * moodCurrent.pupil;
-      pupil.scale.x = moodCurrent.pupil;
+      pupil.scale.set(
+        moodCurrent.pupil,
+        1 + (moodCurrent.pupil - 1) * 0.7,
+        1
+      );
+      const look = 1 - Math.pow(0.006, dt);
+      pupil.position.x = THREE.MathUtils.lerp(pupil.position.x, pointerSmooth.x * 0.020, look);
+      pupil.position.y = THREE.MathUtils.lerp(pupil.position.y, 0.004 + pointerSmooth.y * 0.012, look);
     }
 
-    for (const { pivot, side } of brows) {
-      const target = (side < 0 ? -1 : 1) * moodCurrent.brow;
+    for (const { pivot, side, base } of brows) {
+      const target = base + side * moodCurrent.brow * 0.6;
       pivot.rotation.z = THREE.MathUtils.lerp(pivot.rotation.z, target, 1 - Math.pow(0.001, dt));
     }
 
@@ -577,7 +333,7 @@ export function createStage(canvas, options = {}) {
     grit.visible = moodCurrent.mouth === "grit";
 
     const breathe = reduced ? 0 : Math.sin(time * 1.55) * 0.008;
-    headRig.position.y = 2.99 + (reduced ? 0 : Math.sin(time * 1.55 + 0.4) * 0.012);
+    headRig.position.y = rig.headBaseY + (reduced ? 0 : Math.sin(time * 1.55 + 0.4) * 0.012);
     headRig.rotation.z = THREE.MathUtils.lerp(headRig.rotation.z, moodCurrent.head, 1 - Math.pow(0.002, dt));
     headRig.rotation.x = THREE.MathUtils.lerp(headRig.rotation.x, -pointerSmooth.y * 0.055, 1 - Math.pow(0.002, dt));
     headRig.rotation.y = THREE.MathUtils.lerp(headRig.rotation.y, pointerSmooth.x * 0.10, 1 - Math.pow(0.002, dt));
@@ -589,8 +345,8 @@ export function createStage(canvas, options = {}) {
     // ears
     const twitchPhase = earTwitchStart >= 0 ? time - earTwitchStart : 10;
     const twitch = twitchPhase < 0.25 ? Math.sin((twitchPhase / 0.25) * Math.PI) : 0;
-    const leftEar = headRig.userData.leftEar;
-    const rightEar = headRig.userData.rightEar;
+    const leftEar = rig.ears.left;
+    const rightEar = rig.ears.right;
     if (leftEar) leftEar.rotation.z = leftEar.userData.baseZ + twitch * 0.16;
     if (rightEar) rightEar.rotation.z = rightEar.userData.baseZ - twitch * 0.1;
 
@@ -605,8 +361,8 @@ export function createStage(canvas, options = {}) {
       left.elbow.rotation.z = THREE.MathUtils.lerp(left.elbow.rotation.z, left.baseElbow, 1 - Math.pow(0.03, dt));
     }
     if (right) {
-      const targetShoulder = waving ? 2.18 : right.baseZ;
-      const targetElbow = waving ? -0.45 + Math.sin(waveT) * 0.32 : right.baseElbow;
+      const targetShoulder = waving ? 2.30 : right.baseZ;
+      const targetElbow = waving ? 0.48 + Math.sin(waveT) * 0.26 : right.baseElbow;
       right.shoulder.rotation.z = THREE.MathUtils.lerp(right.shoulder.rotation.z, targetShoulder, 1 - Math.pow(0.004, dt));
       right.elbow.rotation.z = THREE.MathUtils.lerp(right.elbow.rotation.z, targetElbow, 1 - Math.pow(0.004, dt));
       right.shoulder.rotation.x = waving ? Math.sin(waveT * 0.5) * 0.18 : 0;
@@ -686,7 +442,7 @@ export function createStage(canvas, options = {}) {
     react,
     celebrate,
     resize: layout,
-    debug: { scene, camera, renderer, tom, world },
+    debug: { scene, camera, renderer, tom, world, rig },
     dispose() {
       renderer.dispose();
       window.removeEventListener("orientationchange", layout);
@@ -697,28 +453,6 @@ export function createStage(canvas, options = {}) {
 /* ---------------------------------------------------------
    Geometry / texture helpers
 --------------------------------------------------------- */
-function makeBodyGeometry() {
-  const profile = [
-    [0.02, 0.00], [0.26, 0.01], [0.43, 0.09], [0.54, 0.28],
-    [0.58, 0.55], [0.56, 0.82], [0.50, 1.06], [0.44, 1.26],
-    [0.35, 1.42], [0.24, 1.53], [0.12, 1.59], [0.015, 1.59]
-  ].map(([x, y]) => new THREE.Vector2(x, y));
-  const geo = new THREE.LatheGeometry(profile, 48);
-  geo.computeVertexNormals();
-  return geo;
-}
-
-function makeMouthGeometry() {
-  const curve = new THREE.CatmullRomCurve3([
-    new THREE.Vector3(-0.135, 0.005, 0.006),
-    new THREE.Vector3(-0.07, -0.045, 0.02),
-    new THREE.Vector3(0, -0.06, 0.026),
-    new THREE.Vector3(0.07, -0.045, 0.02),
-    new THREE.Vector3(0.135, 0.005, 0.006)
-  ]);
-  return new THREE.TubeGeometry(curve, 16, 0.0105, 5, false);
-}
-
 function makeContactShadow() {
   const c = document.createElement("canvas");
   c.width = 256;
