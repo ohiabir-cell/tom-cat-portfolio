@@ -3,7 +3,7 @@
    UI orchestration, mood engine, and page boot.
    ========================================================= */
 
-import { SoundEngine } from "./audio.js";
+import { SoundEngine } from "./audio.js?v=paper2";
 
 const MOODS = {
   smug: {
@@ -99,7 +99,7 @@ async function boot() {
   const stageCanvas = $("#stage");
   if (stageCanvas) {
     try {
-      const module = await import("./scene.js");
+      const module = await import("./scene.js?v=paper2");
       stage = module.createStage(stageCanvas, { onSpeak: speak });
       stage.setMood(currentMood);
       window.__tom = stage;
@@ -111,7 +111,7 @@ async function boot() {
   }
 
   try {
-    const module = await import("./game.js");
+    const module = await import("./game.js?v=paper2");
     game = module.initGame(sound, {
       onFinish: ({ rank }) => {
         if (rank === "S" || rank === "A") stage?.celebrate();
@@ -128,7 +128,7 @@ async function boot() {
   }
 
   try {
-    const chaseModule = await import("./chase.js");
+    const chaseModule = await import("./chase.js?v=paper2");
     tomChase = chaseModule.initTomChase(sound, {
       onFinish: ({ rank }) => {
         if (rank === "S" || rank === "A") stage?.celebrate();
@@ -264,6 +264,19 @@ function setupSound() {
     if (label) label.textContent = on ? "Sound on" : "Sound off";
     if (on) sound.meow();
   });
+
+  // Browsers block audio before a user gesture, so sound starts on the
+  // first tap/click anywhere (the toggle handles its own clicks).
+  const enableOnFirstGesture = async (event) => {
+    if (event.target.closest?.("#soundToggle")) return;
+    if (sound.enabled) return;
+    await sound.enable();
+    toggle.setAttribute("aria-pressed", "true");
+    toggle.setAttribute("aria-label", "Turn sound off");
+    if (label) label.textContent = "Sound on";
+    window.removeEventListener("click", enableOnFirstGesture);
+  };
+  window.addEventListener("click", enableOnFirstGesture);
 }
 
 /* ---------------------------------------------------------
