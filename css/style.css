@@ -801,7 +801,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .game-stat span { font: 500 8px/1 var(--font-mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted-2); }
 .game-stat strong { font: 500 17px/1 var(--font-mono); letter-spacing: 0.04em; color: var(--cream); font-variant-numeric: tabular-nums; }
 .game-stat:nth-child(2) strong { color: var(--butter); }
-.game-stage { position: relative; aspect-ratio: 16 / 8.4; width: 100%; overflow: hidden; background: #0a1014; }
+.game-stage { position: relative; aspect-ratio: 16 / 8.4; width: 100%; overflow: hidden; background: #14120e; }
 #rhythm { width: 100%; height: 100%; touch-action: none; cursor: pointer; }
 #rhythm:focus-visible { outline-offset: -4px; }
 .game-cover, .game-result {

@@ -28,9 +28,9 @@ const BARS = [
 ];
 
 const JUDGEMENTS = {
-  perfect: { label: "Perfect", color: "#e9bd67" },
-  good: { label: "Good", color: "#79b5ad" },
-  miss: { label: "Miss", color: "#e3523f" }
+  perfect: { label: "Perfect", color: "#e4573d" },
+  good: { label: "Good", color: "#f2e8d7" },
+  miss: { label: "Miss", color: "#a15c48" }
 };
 
 export function initGame(sound, { onFinish } = {}) {
@@ -228,7 +228,7 @@ export function initGame(sound, { onFinish } = {}) {
         vy: -Math.random() * 180 - 30,
         life: 0.4 + Math.random() * 0.4,
         age: 0,
-        color: perfect ? "#e9bd67" : "#79b5ad",
+        color: perfect ? "#e4573d" : "#f2e8d7",
         size: 1 + Math.random() * 2.5
       });
     }
@@ -305,16 +305,16 @@ export function initGame(sound, { onFinish } = {}) {
 
     // room
     const bg = ctx.createLinearGradient(0, 0, 0, h);
-    bg.addColorStop(0, "#0b1217");
-    bg.addColorStop(0.55, "#0e171d");
-    bg.addColorStop(1, "#080d10");
+    bg.addColorStop(0, "#161310");
+    bg.addColorStop(0.55, "#120f0c");
+    bg.addColorStop(1, "#0e0c0a");
     ctx.fillStyle = bg;
     ctx.fillRect(0, 0, w, h);
 
     // stage light
     const glow = ctx.createRadialGradient(field.x + field.w / 2, h * 0.25, 10, field.x + field.w / 2, h * 0.25, field.w * 0.8);
-    glow.addColorStop(0, "rgba(233,189,103,.12)");
-    glow.addColorStop(1, "rgba(233,189,103,0)");
+    glow.addColorStop(0, "rgba(214,60,38,.12)");
+    glow.addColorStop(1, "rgba(214,60,38,0)");
     ctx.fillStyle = glow;
     ctx.fillRect(0, 0, w, h);
 
@@ -344,8 +344,8 @@ export function initGame(sound, { onFinish } = {}) {
       const press = state.lanePress[i];
       if (flash > 0 || press > 0) {
         const g = ctx.createLinearGradient(0, h, 0, hitY - 100);
-        g.addColorStop(0, `rgba(233,189,103,${0.10 + flash * 0.7})`);
-        g.addColorStop(1, "rgba(233,189,103,0)");
+        g.addColorStop(0, `rgba(214,60,38,${0.10 + flash * 0.7})`);
+        g.addColorStop(1, "rgba(214,60,38,0)");
         ctx.fillStyle = g;
         ctx.fillRect(field.x + i * laneW, hitY - 130, laneW, h - hitY + 130);
       }
@@ -366,26 +366,26 @@ export function initGame(sound, { onFinish } = {}) {
     ctx.textAlign = "center";
     for (let i = 0; i < 4; i++) {
       const x = field.x + laneW * (i + 0.5);
-      ctx.fillStyle = state.lanePress[i] > 0 ? "#e9bd67" : "rgba(242,232,215,.28)";
+      ctx.fillStyle = state.lanePress[i] > 0 ? "#e4573d" : "rgba(242,232,215,.28)";
       ctx.fillText(LANE_KEYS[i].toUpperCase(), x, h - 22);
       ctx.fillStyle = "rgba(242,232,215,.05)";
       ctx.fillRect(field.x + i * laneW + 2, h - 42, laneW - 4, 3);
       if (state.lanePress[i] > 0) {
-        ctx.fillStyle = "rgba(233,189,103,.8)";
+        ctx.fillStyle = "rgba(214,60,38,.8)";
         ctx.fillRect(field.x + i * laneW + 2, h - 42, laneW - 4, 3);
       }
     }
 
     // hit line
     const lineGlow = ctx.createLinearGradient(field.x, 0, field.x + field.w, 0);
-    lineGlow.addColorStop(0, "rgba(233,189,103,0)");
-    lineGlow.addColorStop(0.2, "rgba(233,189,103,.9)");
-    lineGlow.addColorStop(0.8, "rgba(233,189,103,.9)");
-    lineGlow.addColorStop(1, "rgba(233,189,103,0)");
+    lineGlow.addColorStop(0, "rgba(214,60,38,0)");
+    lineGlow.addColorStop(0.2, "rgba(214,60,38,.9)");
+    lineGlow.addColorStop(0.8, "rgba(214,60,38,.9)");
+    lineGlow.addColorStop(1, "rgba(214,60,38,0)");
     ctx.strokeStyle = lineGlow;
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(field.x, hitY); ctx.lineTo(field.x + field.w, hitY); ctx.stroke();
-    ctx.strokeStyle = "rgba(233,189,103,.16)";
+    ctx.strokeStyle = "rgba(214,60,38,.16)";
     ctx.lineWidth = 8;
     ctx.beginPath(); ctx.moveTo(field.x, hitY); ctx.lineTo(field.x + field.w, hitY); ctx.stroke();
 
@@ -404,11 +404,11 @@ export function initGame(sound, { onFinish } = {}) {
 
       ctx.save();
       ctx.globalAlpha = alpha;
-      ctx.shadowColor = "rgba(233,189,103,.6)";
+      ctx.shadowColor = "rgba(214,60,38,.6)";
       ctx.shadowBlur = 16;
       const ng = ctx.createLinearGradient(0, y - nh / 2, 0, y + nh / 2);
-      ng.addColorStop(0, "#f6e2b4");
-      ng.addColorStop(1, "#dfa94d");
+      ng.addColorStop(0, "#f7f1de");
+      ng.addColorStop(1, "#d8cbb0");
       ctx.fillStyle = ng;
       roundRect(ctx, x - nw / 2, y - nh / 2, nw, nh, 3);
       ctx.fill();
@@ -449,7 +449,7 @@ export function initGame(sound, { onFinish } = {}) {
       const n = Math.ceil(-state.elapsed);
       ctx.fillStyle = "rgba(11,15,19,.45)";
       ctx.fillRect(0, 0, w, h);
-      ctx.fillStyle = "#e9bd67";
+      ctx.fillStyle = "#e4573d";
       ctx.font = "400 84px 'Instrument Serif', Georgia, serif";
       ctx.textAlign = "center";
       ctx.fillText(String(n), w / 2, h / 2 + 24);
@@ -464,7 +464,7 @@ export function initGame(sound, { onFinish } = {}) {
       ctx.font = "400 100px 'Instrument Serif', Georgia, serif";
       ctx.textAlign = "center";
       ctx.fillText("TOM", w / 2, h * 0.45);
-      ctx.fillStyle = "rgba(233,189,103,.42)";
+      ctx.fillStyle = "rgba(214,60,38,.42)";
       ctx.font = "500 10px 'SFMono-Regular', 'Roboto Mono', monospace";
       ctx.fillText("THE CAT CONCERTO · 1947", w / 2, h * 0.53);
     }

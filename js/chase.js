@@ -322,7 +322,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     if (state.particles.length > 240) state.particles.splice(0, state.particles.length - 240);
   }
 
-  function popup(x, y, text, color = "#e9bd67", sub = "") {
+  function popup(x, y, text, color = "#e4573d", sub = "") {
     state.popups.push({ x, y, text, sub, color, age: 0, life: sub ? 1.7 : 1.25 });
     if (state.popups.length > 6) state.popups.shift();
   }
@@ -444,7 +444,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
         state.nearMisses++;
         const pts = 40 + state.chain * 10;
         state.score += pts;
-        popup(jerry.x, jerry.y - 46 * u, "Close!", "#79b5ad", `+${pts}`);
+        popup(jerry.x, jerry.y - 46 * u, "Close!", "#a15c48", `+${pts}`);
         sound?.tick?.(880, 0.05, 0.04);
         updateHUD();
       }
@@ -501,7 +501,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     state.escapes++;
     state.chain = 0;
     state.chainT = 0;
-    popup(hld.x, hld.y - 44 * unit(), "Slipped away!", "#e3523f");
+    popup(hld.x, hld.y - 44 * unit(), "Slipped away!", "#e4573d");
     burst(hld.x, hld.y, { count: 10, color: "#b9a888", size: 3, speed: 90, gravity: 120 });
     sound?.squeak?.() || sound?.tick?.(1200, 0.07, 0.05);
     if (hintEl && state.mode === "playing") hintEl.textContent = "Jerry used a hole. Cut off the other exits next time.";
@@ -656,7 +656,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       state.cheese.y = y;
       state.cheese.active = true;
       state.cheese.t = 9;
-      burst(x, y, { count: 8, color: "#e9bd67", size: 2.6, speed: 60, gravity: 10, life: 0.6 });
+      burst(x, y, { count: 8, color: "#e4573d", size: 2.6, speed: 60, gravity: 10, life: 0.6 });
       return;
     }
   }
@@ -685,8 +685,8 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       c.nextIn = rand(7, 11);
       state.cheeseDenied++;
       state.score += 150;
-      popup(c.x, c.y - 40 * u, "Bait denied!", "#e9bd67", "+150");
-      burst(c.x, c.y, { count: 14, color: "#e9bd67", size: 3.2, speed: 150, gravity: 200 });
+      popup(c.x, c.y - 40 * u, "Bait denied!", "#e4573d", "+150");
+      burst(c.x, c.y, { count: 14, color: "#e4573d", size: 3.2, speed: 150, gravity: 200 });
       sound?.pop?.() || sound?.tick?.(990, 0.06, 0.06);
       if (hintEl) hintEl.textContent = "Cheese intercepted. Jerry is furious and slower for a second.";
       updateHUD();
@@ -695,8 +695,8 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       c.nextIn = rand(8, 12);
       jerry.boostT = 2.3;
       jerry.tauntT = 1.1;
-      popup(c.x, c.y - 40 * u, "Jerry got the cheese!", "#e3523f", "He is faster");
-      burst(c.x, c.y, { count: 12, color: "#e9bd67", size: 3, speed: 140, gravity: 200 });
+      popup(c.x, c.y - 40 * u, "Jerry got the cheese!", "#e4573d", "He is faster");
+      burst(c.x, c.y, { count: 12, color: "#e4573d", size: 3, speed: 140, gravity: 200 });
       sound?.squeak?.() || sound?.tick?.(1320, 0.07, 0.06);
       updateHUD();
     }
@@ -723,9 +723,9 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     jerry.vx = jerry.vy = 0;
     collide(jerry, 20 * u);
 
-    popup(jerry.x, jerry.y - 54 * u, "Got him!", "#e9bd67", `+${points}${state.chain > 1 ? ` · chain ×${state.chain}` : ""}`);
-    burst(jerry.x, jerry.y, { count: reducedMotion ? 6 : 22, color: "#e9bd67", size: 3.6, speed: 210, gravity: 260, life: 0.9 });
-    burst(jerry.x, jerry.y, { count: 8, color: "#79b5ad", size: 3, speed: 140, gravity: 120, life: 0.8 });
+    popup(jerry.x, jerry.y - 54 * u, "Got him!", "#e4573d", `+${points}${state.chain > 1 ? ` · chain ×${state.chain}` : ""}`);
+    burst(jerry.x, jerry.y, { count: reducedMotion ? 6 : 22, color: "#e4573d", size: 3.6, speed: 210, gravity: 260, life: 0.9 });
+    burst(jerry.x, jerry.y, { count: 8, color: "#a15c48", size: 3, speed: 140, gravity: 120, life: 0.8 });
     if (!reducedMotion) state.shake = Math.max(state.shake, 0.22);
     sound?.thud?.() || sound?.tick?.(180, 0.1, 0.08);
     sound?.meow?.();
@@ -810,7 +810,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       state.modeT -= dt;
       if (state.modeT <= 0) {
         state.mode = "playing";
-        popup(state.width / 2, state.height * 0.42, "Go!", "#e9bd67");
+        popup(state.width / 2, state.height * 0.42, "Go!", "#e4573d");
         sound?.tick?.(880, 0.08, 0.07);
         if (hintEl) hintEl.textContent = "Drag, move the mouse, or use WASD. Space to pounce.";
       }
@@ -870,8 +870,8 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     const w = state.width, h = state.height, u = unit(), top = wallH();
     // wall
     const wg = ctx.createLinearGradient(0, 0, 0, top);
-    wg.addColorStop(0, "#24343a");
-    wg.addColorStop(1, "#1a272c");
+    wg.addColorStop(0, "#26221b");
+    wg.addColorStop(1, "#171410");
     ctx.fillStyle = wg;
     ctx.fillRect(0, 0, w, top);
     ctx.fillStyle = "rgba(242,232,215,.05)";
@@ -881,12 +881,12 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       const pw = 74 * u, ph = 46 * u, px = w * fx, py = top * 0.28;
       ctx.fillStyle = "#0d1518";
       ctx.fillRect(px, py, pw, ph);
-      ctx.strokeStyle = "rgba(233,189,103,.55)";
+      ctx.strokeStyle = "rgba(214,60,38,.65)";
       ctx.lineWidth = 2 * u;
       ctx.strokeRect(px, py, pw, ph);
       ctx.save();
       ctx.translate(px + pw / 2, py + ph / 2);
-      ctx.fillStyle = kind === "mouse" ? "#c98a4b" : "#79b5ad";
+      ctx.fillStyle = kind === "mouse" ? "#c98a4b" : "#a15c48";
       if (kind === "mouse") {
         ellipse(0, 2 * u, 16 * u, 10 * u); ctx.fill();
         ellipse(-6 * u, -8 * u, 7 * u, 7 * u); ctx.fill();
@@ -900,7 +900,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       ctx.restore();
     }
     // skirting
-    ctx.fillStyle = "#33454b";
+    ctx.fillStyle = "#2e2a21";
     ctx.fillRect(0, top - 8 * u, w, 8 * u);
     ctx.fillStyle = "rgba(0,0,0,.35)";
     ctx.fillRect(0, top - 2 * u, w, 2 * u);
@@ -932,7 +932,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     const rw = w * 0.46, rh = (h - top) * 0.34;
     ctx.fillStyle = "rgba(120,52,44,.5)";
     roundRectPath(-rw / 2, -rh / 2, rw, rh, 26 * u); ctx.fill();
-    ctx.strokeStyle = "rgba(233,189,103,.35)";
+    ctx.strokeStyle = "rgba(246,239,224,.45)";
     ctx.lineWidth = 2.4 * u;
     roundRectPath(-rw / 2 + 12 * u, -rh / 2 + 12 * u, rw - 24 * u, rh - 24 * u, 18 * u); ctx.stroke();
     ctx.strokeStyle = "rgba(242,232,215,.14)";
@@ -941,7 +941,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
 
     // window light from the top right
     const lg = ctx.createLinearGradient(w * 0.95, top, w * 0.45, h);
-    lg.addColorStop(0, "rgba(233,213,160,.13)");
+    lg.addColorStop(0, "rgba(246,239,224,.10)");
     lg.addColorStop(1, "rgba(233,213,160,0)");
     ctx.fillStyle = lg;
     ctx.beginPath();
@@ -973,8 +973,8 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       ellipse(hld.x, hld.y + 5 * u, r * 1.15, r * 0.42); ctx.fill();
       const g = ctx.createRadialGradient(hld.x, hld.y - r * 0.3, r * 0.1, hld.x, hld.y, r);
       g.addColorStop(0, "#05080a");
-      g.addColorStop(0.75, "#10181c");
-      g.addColorStop(1, "#223037");
+      g.addColorStop(0.75, "#17150f");
+      g.addColorStop(1, "#2e2a24");
       ctx.fillStyle = g;
       ellipse(hld.x, hld.y, r, r * 0.62); ctx.fill();
       ctx.strokeStyle = "rgba(242,232,215,.16)";
@@ -1057,7 +1057,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     ctx.fillStyle = "#e8ddc8";
     ellipse(o.x - o.rx * 0.38, o.y - o.ry * 0.12, 17 * u, 10 * u); ctx.fill();
     ellipse(o.x + o.rx * 0.3, o.y + o.ry * 0.22, 15 * u, 9 * u); ctx.fill();
-    ctx.fillStyle = "#79b5ad";
+    ctx.fillStyle = "#a15c48";
     ellipse(o.x + o.rx * 0.42, o.y - o.ry * 0.3, 8 * u, 8 * u); ctx.fill();
     ctx.strokeStyle = "rgba(30,18,8,.4)";
     ctx.lineWidth = 1.4 * u;
@@ -1069,9 +1069,9 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     ctx.fillStyle = "rgba(0,0,0,.4)";
     roundRectPath(o.x + 8 * u, o.y + o.h * 0.92, o.w, 10 * u, 6 * u); ctx.fill();
     const g = ctx.createLinearGradient(o.x, o.y, o.x + o.w, o.y);
-    g.addColorStop(0, "#7d929b");
-    g.addColorStop(0.5, "#a9bfc6");
-    g.addColorStop(1, "#728891");
+    g.addColorStop(0, "#6f6a5e");
+    g.addColorStop(0.5, "#9a9587");
+    g.addColorStop(1, "#5d594f");
     ctx.fillStyle = g;
     roundRectPath(o.x, o.y, o.w, o.h, 12 * u); ctx.fill();
     ctx.strokeStyle = "rgba(10,16,20,.55)";
@@ -1085,7 +1085,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     ctx.beginPath(); ctx.moveTo(o.x + o.w * 0.16, o.y + o.h * 0.36); ctx.lineTo(o.x + o.w * 0.16, o.y + o.h * 0.52); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(o.x + o.w * 0.16, o.y + o.h * 0.12); ctx.lineTo(o.x + o.w * 0.16, o.y + o.h * 0.26); ctx.stroke();
     // magnets
-    const cols = ["#e3523f", "#e9bd67", "#79b5ad", "#f2e8d7"];
+    const cols = ["#e4573d", "#e4573d", "#a15c48", "#f2e8d7"];
     cols.forEach((col, i) => {
       ctx.fillStyle = col;
       ctx.beginPath();
@@ -1105,7 +1105,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
     for (let i = 0; i < 7; i++) {
       const a = -Math.PI / 2 + (i - 3) * 0.42;
       const len = o.r * (1.15 - Math.abs(i - 3) * 0.1);
-      ctx.fillStyle = i % 2 ? "#4e7a52" : "#5f8f5e";
+      ctx.fillStyle = i % 2 ? "#66704c" : "#75805a";
       ctx.save();
       ctx.rotate(a + Math.PI / 2);
       ellipse(0, -len * 0.5, o.r * 0.16, len * 0.55);
@@ -1425,7 +1425,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       const bw = 52 * u, bx = tom.x - bw / 2, by = tom.y - 62 * u;
       ctx.fillStyle = "rgba(5,8,10,.55)";
       roundRectPath(bx, by, bw, 6 * u, 3 * u); ctx.fill();
-      ctx.fillStyle = tom.stamina > 0.25 ? "#79b5ad" : "#e3523f";
+      ctx.fillStyle = tom.stamina > 0.25 ? "#a15c48" : "#e4573d";
       if (tom.stamina > 0.01) { roundRectPath(bx + 1.5 * u, by + 1.5 * u, (bw - 3 * u) * tom.stamina, 3 * u, 2 * u); ctx.fill(); }
     }
   }
@@ -1596,7 +1596,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
 
     // cheese speed sparkle trail
     if (jerry.boostT > 0 && Math.random() < 0.5) {
-      burst(jerry.x - jerry.vx * 0.05, jerry.y + 8 * u, { count: 1, color: "#e9bd67", size: 2.4, speed: 30, gravity: 20, life: 0.4 });
+      burst(jerry.x - jerry.vx * 0.05, jerry.y + 8 * u, { count: 1, color: "#e4573d", size: 2.4, speed: 30, gravity: 20, life: 0.4 });
     }
   }
 
@@ -1683,7 +1683,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       const bw = Math.min(w * 0.4, 280 * u);
       ctx.fillStyle = "rgba(5,8,10,.5)";
       roundRectPath(14 * u, 12 * u, bw, 6 * u, 3 * u); ctx.fill();
-      ctx.fillStyle = state.roundTime <= 10 ? "#e3523f" : "#e9bd67";
+      ctx.fillStyle = state.roundTime <= 10 ? "#e4573d" : "#f2e8d7";
       if (frac > 0.01) { roundRectPath(14 * u, 12 * u, bw * frac, 6 * u, 3 * u); ctx.fill(); }
     }
 
@@ -1703,7 +1703,7 @@ export function initTomChase(sound, { onFinish, onCatch } = {}) {
       ctx.fillStyle = "rgba(8,12,14,.35)";
       ctx.fillRect(0, wallH(), w, h - wallH());
       ctx.textAlign = "center";
-      ctx.fillStyle = "#e9bd67";
+      ctx.fillStyle = "#e4573d";
       ctx.font = `400 ${Math.round(92 * u)}px 'Instrument Serif', Georgia, serif`;
       ctx.fillText(String(n), w / 2, h * 0.52);
       ctx.fillStyle = "rgba(242,232,215,.65)";
