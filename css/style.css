@@ -1237,6 +1237,129 @@ body.is-ready .hero__line:nth-child(2) > span { animation-delay: 0.32s; }
   .chase-pounce { min-height: 56px; padding: 0 24px; }
 }
 
+/* ---------------------------------------------------------
+   1947 publicity sheet — ink, paper, one red. Flat print
+   surfaces replace gradients, glows, blur and pills.
+--------------------------------------------------------- */
+:root {
+  --night: #14120e;
+  --night-2: #1b1915;
+  --night-3: #24211b;
+  --tomato: #d63c26;
+  --tomato-deep: #b02e1c;
+  --butter: #d63c26;
+  --teal: #a15c48;
+  --mood: #d63c26;
+}
+body {
+  background-color: #14120e;
+  background-image: radial-gradient(rgba(244, 236, 217, 0.045) 1px, transparent 1.4px);
+  background-size: 22px 22px;
+}
+.hero { background: #14120e; }
+.site-header.is-scrolled {
+  background: #14120e;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  border-bottom: 2px solid #f2e8d7;
+}
+.button--primary:hover, .button--ghost:hover { transform: none; }
+.button--primary:hover { background: var(--tomato); color: #f6efe0; }
+.hero__title em, .section__head h2 em {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--tomato);
+}
+.stage-hint, .tom-voice {
+  border-radius: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: #14120e;
+  border: 1px solid #f2e8d7;
+  box-shadow: none;
+}
+.readout__live i { box-shadow: none; animation: none; }
+.game-result__rank { text-shadow: none; }
+
+/* film-strip ticker */
+.ticker {
+  position: relative;
+  border-block: 3px solid #16140f;
+  padding: 10px 0;
+}
+.ticker::before, .ticker::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 7px;
+  background: repeating-linear-gradient(90deg, #16140f 0 14px, transparent 14px 28px);
+}
+.ticker::before { top: 3px; }
+.ticker::after { bottom: 3px; }
+
+/* paper sections: local ink variables flip text/borders to print ink */
+.section {
+  --cream: #1d1a15;
+  --cream-2: #33302a;
+  --muted: #6e6350;
+  --muted-2: #8d8172;
+  --night: #efe5cf;
+  --night-2: #e9dec8;
+  --night-3: #e2d5ba;
+  --line: rgba(29, 26, 21, 0.18);
+  --line-strong: rgba(29, 26, 21, 0.42);
+  background-color: #efe5cf;
+  background-image: radial-gradient(rgba(22, 20, 15, 0.055) 1px, transparent 1.4px);
+  background-size: 18px 18px;
+  color: #1d1a15;
+  border-top: 3px solid #16140f;
+}
+.section > * { position: relative; z-index: 1; }
+.kicker { color: var(--tomato); }
+.portrait__frame {
+  background: #f7f1de;
+  border: 2px solid #16140f;
+  box-shadow: 8px 8px 0 #16140f;
+}
+
+/* game shells stay ink-dark panels on the paper, with hard offset shadows */
+.game-shell {
+  --cream: #f2e8d7;
+  --cream-2: #e6d9c4;
+  --muted: #a99f90;
+  --muted-2: #7d766b;
+  --night: #14120e;
+  --line: rgba(242, 232, 215, 0.14);
+  --line-strong: rgba(242, 232, 215, 0.3);
+  background: #14120e;
+  border: 2px solid #16140f;
+  box-shadow: 10px 10px 0 rgba(22, 20, 15, 0.9);
+}
+.game-cover, .game-result {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(16, 14, 11, 0.92);
+}
+.chase-control {
+  border-radius: 0;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: rgba(20, 18, 14, 0.9);
+}
+.chase-pounce { border-radius: 0; }
+
+/* footer and dock: solid ink, no blur */
+.site-footer { border-top: 3px solid var(--tomato); }
+.mobile-dock {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+  background: #14120e;
+  box-shadow: none;
+  border-top: 2px solid #f2e8d7;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }

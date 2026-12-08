@@ -74,21 +74,6 @@ export function createStage(canvas, options = {}) {
   plinthTop.receiveShadow = true;
   world.add(plinthTop);
 
-  const ring = new THREE.Mesh(
-    new THREE.TorusGeometry(1.9, 0.012, 8, 120),
-    new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.5 })
-  );
-  ring.rotation.x = Math.PI / 2;
-  ring.position.y = 0.235;
-  world.add(ring);
-
-  const halo = new THREE.Mesh(
-    new THREE.TorusGeometry(2.35, 0.008, 6, 120),
-    new THREE.MeshBasicMaterial({ color: GOLD, transparent: true, opacity: 0.16 })
-  );
-  halo.position.set(0, 2.15, -1.65);
-  world.add(halo);
-
   /* ---------------- lights ---------------- */
   const hemi = new THREE.HemisphereLight(0xffe5c2, 0x1a2730, 1.3);
   scene.add(hemi);
