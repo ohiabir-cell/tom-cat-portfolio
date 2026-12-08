@@ -157,14 +157,14 @@ export function createStage(canvas, options = {}) {
     cctx.drawImage(img, 0, 0);
     const data = cctx.getImageData(0, 0, cnv.width, cnv.height);
     const px = data.data;
-    const furDark = [92, 114, 135];
-    const furLight = [150, 171, 190];
+    const furDark = [78, 103, 134];
+    const furLight = [132, 162, 194];
     for (let i = 0; i < px.length; i += 4) {
       const r = px[i], g = px[i + 1], b = px[i + 2];
       const nearWhite = r > 222 && g > 212 && b > 196;
       if (nearWhite) continue;
       const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
-      const isOrange = r > 135 && g > 65 && g < 215 && b < 155 && r > b + 45;
+      const isOrange = r > 125 && g > 60 && g < 220 && b < 180 && r > b + 22;
       const isEyeGreen = g > r + 18 && g > b + 8 && r < 150 && g > 90;
       if (isOrange) {
         const t = THREE.MathUtils.clamp((lum - 80) / 150, 0, 1);
@@ -222,8 +222,9 @@ export function createStage(canvas, options = {}) {
 
           const box = new THREE.Box3().setFromObject(model);
           const size = box.getSize(new THREE.Vector3());
-          const scale = 3.85 / Math.max(size.y, 0.001);
+          const scale = 3.6 / Math.max(size.y, 0.001);
           model.scale.setScalar(scale);
+          model.rotation.y = Math.PI; // GLB faces away from our camera by default
           const box2 = new THREE.Box3().setFromObject(model);
           const center = box2.getCenter(new THREE.Vector3());
           model.position.set(-center.x, -box2.min.y, -center.z);
