@@ -1350,6 +1350,61 @@ body {
 }
 .chase-pounce { border-radius: 0; }
 
+/* one panel system everywhere on paper: flat paper-dark fill,
+   2px ink border, hard offset shadow, square corners */
+.vibe__panel {
+  background: #e9dec8;
+  border: 2px solid #16140f;
+  box-shadow: 10px 10px 0 #16140f;
+}
+.readout {
+  background: #f4ecd9;
+  border: 2px solid #16140f;
+  box-shadow: 8px 8px 0 #16140f;
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.mood {
+  background: #f7f1de;
+  border: 2px solid rgba(22, 20, 15, 0.55);
+}
+.mood:hover { transform: none; border-color: #16140f; }
+.mood[aria-checked="true"] {
+  background: #16140f;
+  border-color: #16140f;
+  color: #f2e8d7;
+  transform: none;
+}
+.mood[aria-checked="true"] .mood__hint { color: rgba(242, 232, 215, 0.6); }
+.film {
+  background: #f7f1de;
+  border: 2px solid #16140f;
+  box-shadow: 6px 6px 0 #16140f;
+}
+.rival__card {
+  background: #f2e8d7;
+  color: #16140f;
+  border: 2px solid #16140f;
+  box-shadow: 10px 10px 0 #16140f;
+}
+.rival__head h2 em {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 700;
+  color: var(--tomato);
+}
+.versus__side h3 { font-family: var(--font-sans); font-weight: 700; }
+.versus__mark span { border-radius: 0; color: #f6efe0; }
+.rival__closer {
+  font-family: var(--font-sans);
+  font-style: normal;
+  font-weight: 600;
+  color: rgba(22, 20, 15, 0.8);
+}
+.field-notes__no, .facts dd i { font-family: var(--font-sans); font-style: normal; font-weight: 700; }
+.button--ghost:hover { background: rgba(22, 20, 15, 0.08); }
+.site-footer { background: #14120e; }
+
 /* footer and dock: solid ink, no blur */
 .site-footer { border-top: 3px solid var(--tomato); }
 .mobile-dock {
