@@ -1,5 +1,6 @@
 import * as THREE from "../vendor/three.module.min.js";
 import { buildTom } from "./tom-model.js";
+import { GLTFLoader } from "../vendor/loaders/GLTFLoader.js";
 
 const GOLD = 0xd9af62;
 
@@ -132,6 +133,128 @@ export function createStage(canvas, options = {}) {
   const grit = rig.grit;
   const armRigs = rig.arms;
   const tail = rig.tail;
+
+  /* ---------------- CC0 low-poly cat (hero trial) ----------------
+     A licensed public-domain rigged cat (Vuena sample, assets/cat.glb),
+     recoloured at runtime to Tom's grey-blue/white markings. It mirrors
+     the procedural Tom's transform; the procedural model stays as an
+     automatic fallback if the file fails to load. */
+  let catWrap = null;
+  let catMixer = null;
+  const catActions = {};
+  let catClip = "";
+  const CAT_CLIPS = {
+    smug: "idle", scheming: "idle_alt", starving: "eat", soft: "idle_alt", feral: "attack"
+  };
+
+  function recolorCatTexture(material) {
+    const img = material.map?.image;
+    if (!img || !img.width) return;
+    const cnv = document.createElement("canvas");
+    cnv.width = img.width;
+    cnv.height = img.height;
+    const cctx = cnv.getContext("2d");
+    cctx.drawImage(img, 0, 0);
+    const data = cctx.getImageData(0, 0, cnv.width, cnv.height);
+    const px = data.data;
+    const furDark = [92, 114, 135];
+    const furLight = [150, 171, 190];
+    for (let i = 0; i < px.length; i += 4) {
+      const r = px[i], g = px[i + 1], b = px[i + 2];
+      const nearWhite = r > 222 && g > 212 && b > 196;
+      if (nearWhite) continue;
+      const lum = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      const isOrange = r > 135 && g > 65 && g < 215 && b < 155 && r > b + 45;
+      const isEyeGreen = g > r + 18 && g > b + 8 && r < 150 && g > 90;
+      if (isOrange) {
+        const t = THREE.MathUtils.clamp((lum - 80) / 150, 0, 1);
+        px[i] = THREE.MathUtils.lerp(furDark[0], furLight[0], t);
+        px[i + 1] = THREE.MathUtils.lerp(furDark[1], furLight[1], t);
+        px[i + 2] = THREE.MathUtils.lerp(furDark[2], furLight[2], t);
+      } else if (isEyeGreen) {
+        const t = THREE.MathUtils.clamp(lum / 200, 0, 1);
+        px[i] = THREE.MathUtils.lerp(52, 204, t);
+        px[i + 1] = THREE.MathUtils.lerp(84, 216, t);
+        px[i + 2] = THREE.MathUtils.lerp(48, 84, t);
+      }
+    }
+    cctx.putImageData(data, 0, 0);
+    const tex = new THREE.CanvasTexture(cnv);
+    if ("colorSpace" in tex) tex.colorSpace = THREE.SRGBColorSpace;
+    material.map = tex;
+    material.needsUpdate = true;
+  }
+
+  function playCatClip(name) {
+    const action = catActions[name];
+    if (!action || catClip === name) return;
+    catClip = name;
+    for (const key of Object.keys(catActions)) {
+      const a = catActions[key];
+      if (key === name) {
+        a.reset().fadeIn(0.25).play();
+      } else if (a.isRunning()) {
+        a.fadeOut(0.25);
+      }
+    }
+  }
+
+  function loadCat() {
+    const loader = new GLTFLoader();
+    loader.load(
+      "assets/cat.glb",
+      (gltf) => {
+        try {
+          const model = gltf.scene;
+          model.traverse((obj) => {
+            if (obj.name && obj.name.includes("LOD1")) obj.visible = false;
+            if (obj.isMesh) {
+              obj.castShadow = true;
+              obj.receiveShadow = false;
+              const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
+              for (const m of mats) {
+                recolorCatTexture(m);
+                m.roughness = 0.82;
+                m.metalness = 0;
+              }
+            }
+          });
+
+          const box = new THREE.Box3().setFromObject(model);
+          const size = box.getSize(new THREE.Vector3());
+          const scale = 3.85 / Math.max(size.y, 0.001);
+          model.scale.setScalar(scale);
+          const box2 = new THREE.Box3().setFromObject(model);
+          const center = box2.getCenter(new THREE.Vector3());
+          model.position.set(-center.x, -box2.min.y, -center.z);
+
+          catWrap = new THREE.Group();
+          catWrap.add(model);
+          catWrap.position.set(tom.position.x, 0.23, 0);
+          catWrap.visible = false;
+          world.add(catWrap);
+
+          catMixer = new THREE.AnimationMixer(model);
+          for (const clip of gltf.animations || []) {
+            const action = catMixer.clipAction(clip);
+            action.setLoop(THREE.LoopRepeat, Infinity);
+            catActions[clip.name] = action;
+          }
+          playCatClip("idle");
+
+          // Swap in only once everything is ready.
+          tom.visible = false;
+          catWrap.visible = true;
+          window.__catLoaded = true;
+        } catch (error) {
+          console.warn("CC0 cat setup failed, keeping procedural Tom:", error);
+        }
+      },
+      undefined,
+      (error) => console.warn("CC0 cat unavailable, keeping procedural Tom:", error)
+    );
+  }
+  loadCat();
 
   smile.visible = true;
   openMouth.visible = false;
@@ -280,6 +403,10 @@ export function createStage(canvas, options = {}) {
       camera.position.set(0, 2.42, distance);
       camera.lookAt(0, 2.2, 0);
     }
+    if (catWrap) {
+      catWrap.position.x = tom.position.x;
+      catWrap.position.y = tom.position.y;
+    }
     camera.updateProjectionMatrix();
 
     blueprint.visible = width > 980;
@@ -393,6 +520,16 @@ export function createStage(canvas, options = {}) {
     moodLight.color.lerp(targetMoodLight, k);
     moodLight.intensity = moodCurrent.intensity;
 
+    // CC0 cat mirrors the procedural transform and acts out the mood.
+    if (catWrap && catMixer) {
+      catWrap.position.set(tom.position.x, tom.position.y, tom.position.z);
+      catWrap.rotation.copy(tom.rotation);
+      if (time < celebrateUntil && catActions.jump) playCatClip("jump");
+      else if (time < waveUntil && catActions.call) playCatClip("call");
+      else playCatClip(CAT_CLIPS[mood] || "idle");
+      catMixer.update(reduced ? dt * 0.35 : dt);
+    }
+
     // props
     if (blueprint.visible) {
       blueprint.position.y = 2.55 + (reduced ? 0 : Math.sin(time * 0.8 + 1) * 0.035);
@@ -442,7 +579,7 @@ export function createStage(canvas, options = {}) {
     react,
     celebrate,
     resize: layout,
-    debug: { scene, camera, renderer, tom, world, rig },
+    debug: { scene, camera, renderer, tom, world, rig, getCat: () => catWrap },
     dispose() {
       renderer.dispose();
       window.removeEventListener("orientationchange", layout);
