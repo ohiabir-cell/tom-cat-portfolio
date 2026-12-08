@@ -1459,6 +1459,48 @@ body {
 .hero__deck { color: #4c4433; }
 .hero__line--outline { -webkit-text-stroke: 1.5px rgba(22, 20, 15, 0.7); }
 
+/* type layer: heavy display sans / one serif accent / mono labels / tabular data */
+body { font-size: 16.5px; line-height: 1.62; letter-spacing: -0.004em; }
+.hero__title { font-weight: 800; letter-spacing: -0.045em; line-height: 0.8; }
+.section__head h2 {
+  font-size: clamp(2.7rem, 5.4vw, 5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 0.96;
+  text-transform: uppercase;
+}
+.section__head h2 em, .game-cover h3 em, .rival__head h2 em {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.07em;
+  letter-spacing: -0.015em;
+  text-transform: none;
+  color: var(--tomato);
+}
+.section__intro {
+  font-size: clamp(1.02rem, 1.35vw, 1.18rem);
+  font-weight: 450;
+  line-height: 1.65;
+  max-width: 58ch;
+  color: #4c4433;
+}
+.kicker { font-size: 10.5px; font-weight: 600; letter-spacing: 0.18em; }
+.kicker__dot { border-radius: 0; }
+.skill__title { font-weight: 750; letter-spacing: -0.025em; }
+.skill__title small { font-size: 11px; }
+.skill__detail p { font-size: 15px; line-height: 1.72; color: #33302a; }
+.field-notes p { font-size: 13.5px; line-height: 1.7; }
+.facts dd { font-size: 14.5px; line-height: 1.6; }
+.game-cover h3 { font-weight: 800; letter-spacing: -0.03em; text-transform: uppercase; }
+.game-cover__copy { font-size: 14px; line-height: 1.65; }
+.game-stat strong { font-size: 20px; font-weight: 750; font-variant-numeric: tabular-nums; }
+.game-stat span { font-size: 10px; font-weight: 600; letter-spacing: 0.16em; }
+.film h3 { font-weight: 750; }
+.versus__side h3 { font-weight: 800; letter-spacing: -0.03em; }
+.pullquote p { font-size: clamp(1.35rem, 2vw, 1.65rem); line-height: 1.32; }
+.button { font-weight: 650; letter-spacing: 0.11em; }
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
